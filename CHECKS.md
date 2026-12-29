@@ -9,6 +9,7 @@ The [toolchain](lean-toolchain) specifies Lean 4.36.0. The [Lake configuration](
 ```sh
 lake exe cache get
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 DyadicChecks.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 TranslationChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -23,11 +24,14 @@ The initial dependency checkout and cache download require network access. The l
 
 The Lean statements take their hypotheses as arguments. For example, `hh_total` evaluates a table and `hh_contribution` uses bounds on successive layers. The file contains no formal proof of the required prime distribution estimates.
 
+[TranslationChecks.lean](TranslationChecks.lean) has 18 further finite lemmas with the same axiom reporting. These include the sign and size of the balanced product multiplier, the first signed digit, fourth powers, stability of a sum of squares, the bounded ramp, the limiting moment equations at the chosen tilt, and scalar margins. The analytic identities and limiting estimates are written arguments.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
 python -B check_clipping.py
 python -B check_shifts.py
+python -B check_deletion.py
 ```
 
 Expected output includes
@@ -37,9 +41,15 @@ Periodic lower bound > 1.2784733159593
 Clipping intercept > 0.0340367, slope > 0.400274
 Gram subsets 8192 difference sets 2036
 fiber counts, dilation, signed shifts and margins checked
+Ramp and Haar constants enclosed. Local factors checked through W = 210.
+Tilted moments checked. At r = 1024 the threshold exceeds 0.41153.
+Deleted signed differences in finite Fourier test: 18
+Balanced words, lengths 2 through 11: 39466
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
+
+[The deletion script](check_deletion.py) uses rational intervals for the exponential and logarithm, exact Fourier polynomial multiplication for a small prime sample and enumeration of balanced signed binary words. These finite checks do not estimate the off-diagonal sum as the interval grows.
 
 ## 3. Synchronized layers
 

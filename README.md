@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository gives a conditional reduction to a signed Fourier estimate, a different reduction for exponents in matching residue classes, and a recurrence argument for nonzero shifts. It includes 33 finite Lean lemmas and numerical checks. The analytic estimates required by the reductions are listed explicitly. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis. It includes 51 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -30,7 +30,23 @@ $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
 
-## What the note establishes under its stated inputs
+## A test using other prime differences
+
+[A criterion omitting every difference of two powers](ALL_DIFFERENCES.md) gives a new route using the prime number theorem in fixed progressions and an elementary upper sieve. Let $Q_X(1024)$ be the signed sum in [§5](ALL_DIFFERENCES.md#5-a-nearly-optimal-nonnegative-correction). It excludes the diagonal and every difference $2^i-2^j$ with both indices in $[1,L]$, including pairs within either band. The written argument gives
+
+$$
+ \liminf_X\big(P+Q_X(1024)\big)>0.41153.
+$$
+
+It would suffice to show $\limsup_X Q_X(1024)\le0.4115$. **That upper bound is open in this work.** The optimized cost is for the diagonal contribution only.
+
+[Shorter tests](ALL_DIFFERENCES.md#6-shorter-displacements-and-divisibility-by-a-power-of-two) suffice as well. One uses only displacements below $X^{3/8}$. Another has at most $O(X^{11/32})$ terms by imposing divisibility by a power of two. Each has its own weight and unproved threshold.
+
+[Deleting the cross differences](DELETION.md) also shows that their removal changes the whole vector of nonzero clipped coefficients by $o(1)$ in Euclidean norm over the stated shift sets. A bounded positive correction handles the coefficient at zero.
+
+[A spectral obstruction](OBSTRUCTION.md) explains why the energy argument needs more arithmetic information. Even with nonnegative Fourier coefficients, finite spectral support and small relative errors in the local products outside the dyadic differences, the model can miss the fixed split. The model is not a set of primes.
+
+## Conditional estimates and nonzero shifts
 
 | Sampling | Estimate | Interpretation |
 | --- | --- | --- |
