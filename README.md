@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 441 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 461 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,27 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Squaring mixed errors at individual shifts
+
+[The restriction estimate on the primes](PRIME_RESTRICTION.md) controls an actual prime against a logarithmic divisor sum with a cutoff that can vary from shift to shift. For fixed $1/4<c_0<6/11$, put
+
+$$
+ A_c(h)=\frac Y{2X}\sum_{\substack{p\in I\cap\mathbb P\\p+h\in I}}
+       \sum_{d\mid p+h}\mu(d)(\log(X^c/d))_+,\qquad
+ \mathcal R(h)=|h|/\varphi(|h|).
+$$
+
+With the notation there for the density and the local product, every set $\mathcal H$ of at most $Y^B$ distinct nonzero shifts up to $X^{6/11}$ in absolute value satisfies
+
+$$
+  \sum_{h\in\mathcal H}
+   \frac{\sup_{1/4\le c\le c_0}|A_c(h)-\lambda_X\mathfrak S(h)|^2}
+        {\mathcal R(h)}
+                                \ll_{B,c_0} Y .
+$$
+
+For the [cross differences](SHIFT_RMS.md) this gives mean absolute error $O(Y^{-1/2})$ and mean square error $O((1+\log Y)/Y)$, uniform also under translation by any $|h|\le2\sqrt X$ after omitting zero. The proof uses [a power saving in short progressions](PROGRESSIONS.md) and [a two-position diagonal estimate](PRIME_DIAGONAL.md). In the latter, retaining two distinct frequencies at the nonsmooth position avoids a log-log loss. These estimates do not give the same bounds with a second prime replacing the divisor sum.
 
 ## One prime and a moving divisor cutoff
 

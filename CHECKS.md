@@ -32,6 +32,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 EllipseChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 GroupedChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 SiftedChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 RestrictionChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -90,7 +91,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [GroupedChecks.lean](GroupedChecks.lean) checks 23 elementary identities, exponent inequalities, the single-interval formula and constants for the shift range up to exponent $6/11$.
 
-[SiftedChecks.lean](SiftedChecks.lean) checks 24 finite identities and inequalities for the congruence on a class, the local factors, variation, centering and numerical consequences of the mixed law. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[SiftedChecks.lean](SiftedChecks.lean) checks 24 finite identities and inequalities for the congruence on a class, the local factors, variation, centering and numerical consequences of the mixed law.
+
+[RestrictionChecks.lean](RestrictionChecks.lean) checks 20 finite steps for the two-frequency gap, the period projection, the weighted sum of squares and the exceptional shifts. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -120,6 +123,7 @@ python -B check_region.py
 python -B check_ellipse.py
 python -B check_grouped.py
 python -B check_sifted.py
+python -B check_restriction.py
 ```
 
 Expected output includes
@@ -232,6 +236,9 @@ Lower margin > 0.147255705359
 Upper offset < 0.0312452623
 Conditional P > 0.113219005359
 Deleted-shift allowances > 0.002791437774 0.116010443134
+Ramanujan expansions 5040 restricted period means 576
+Local valuation tests 3625 frequency gaps 1681
+Dyadic translated convolutions 25
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -279,6 +286,8 @@ Deleted-shift allowances > 0.002791437774 0.116010443134
 [Grouped frequency checks](check_grouped.py) verify the exponent regions, the role of the full part on level primes, Hecke polynomial identities and the constants in [the longer interval test](LONGER_INTERVAL.md).
 
 [Fixed-class and translation checks](check_sifted.py) test the two simultaneous congruences, the unit overlap proportion, the residue count for a free exponent and the numerical bounds in [the mixed comparison](SIX_MARGINS.md).
+
+[Restriction checks](check_restriction.py) use rational arithmetic to test the Ramanujan expansion, its projection on a residue class, the two local root patterns, the frequency gap and a convolution of translated differences.
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 
