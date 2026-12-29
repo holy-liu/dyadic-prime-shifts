@@ -16,6 +16,7 @@ lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 U
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 EvenChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 OccupancyChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 EvenTailChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 CriticalChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -42,7 +43,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [OccupancyChecks.lean](OccupancyChecks.lean) has 13 lemmas. They include the first-draw recurrence, nonnegativity of the last-draw weights, the upper bound one and vanishing when too many labels remain, for all finite sets of labels and all ranks. The file also checks complementation and the scalar corrections.
 
-[EvenTailChecks.lean](EvenTailChecks.lean) has 17 lemmas including the charge to complementary subsets, the two-divisor window, a finite Cauchy–Schwarz step, short-list rounding and the exponent margins. All eight files report only axioms from the same list above. The analytic prime distribution arguments are written proofs.
+[EvenTailChecks.lean](EvenTailChecks.lean) has 17 lemmas including the charge to complementary subsets, the two-divisor window, a finite Cauchy–Schwarz step, short-list rounding and the exponent margins.
+
+[CriticalChecks.lean](CriticalChecks.lean) checks 14 finite lemmas. These include the two inverse maps for the block membership patterns, their weights, the alternating signs of the Bonferroni errors, the support inequality and the comparison at one shift. All nine files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -56,6 +59,7 @@ python -B check_unitary.py
 python -B check_even.py
 python -B check_occupancy.py
 python -B check_even_tail.py
+python -B check_critical.py
 ```
 
 Expected output includes
@@ -89,6 +93,10 @@ Rational strip exponents and decay rate 1/2448 checked
 Even strip identities: 7962
 Pairs of balanced divisors: 1988952
 Compatible divisor lists in complete periods: 696
+Support exponent in (0.086071332055, 0.086071332056)
+Three-divisor factorizations: 127825
+Signed square over complete period: 529200
+Sieve checks with normalized unit classes: 2496
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -104,6 +112,8 @@ Compatible divisor lists in complete periods: 696
 [The composite transfer script](check_even.py) compares the Ramanujan expansion with an independent enumeration of local periods and checks the signed orbit bound. It uses artificial additive integer heights in place of logarithms for the exact finite reflection and signed-square identities. The analytic error terms in the transfer are outside the scope of these tests.
 
 [The even-layer script](check_even_tail.py) uses exact rational bounds on logarithms, integer block heights, subset enumeration, short prime-factor lists and a complete-period comparison. It checks the finite identities and costs used for the truncation. The asymptotic estimates are outside its scope.
+
+[The critical interval script](check_critical.py) encloses the support exponent with rational arithmetic and compares direct enumeration with membership patterns for three unitary divisors. It also checks the signed square against its density expansion and compares a sieve over unit classes with truncated inclusion-exclusion. These finite checks do not evaluate the large-sieve remainder.
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 

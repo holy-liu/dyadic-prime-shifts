@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 126 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 140 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -30,6 +30,20 @@ $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
 
+## A comparison at every nonzero shift
+
+[The critical interval argument](CRITICAL_WINDOW.md) gives, for every fixed $0<\delta<1$ and **every** even $0<|h|\le X^{1-\delta}$,
+
+$$
+  |m_V(h)-m_F(h)|+
+  |m_{F,V}(h)+m_F(h)-2\alpha_X B(h)|
+     \ll_\delta Y^{-0.0430356}.
+$$
+
+Here $F$ is the prime weight, $V$ is the signed even composite weight, $m_{H,K}(h)=(2/X)\sum_n H(n)K(n+h)$ and $m_H=m_{H,H}$. The factor $\alpha_X$ tends to one and $B(h)$ is the full local product. The proof combines [a support estimate on shifted primes](SHIFTED_SUPPORT.md) with [distribution in progressions for products of unitary divisor sums](UNITARY_MOMENTS.md). The latter works for any fixed number of factors, up to moduli $\sqrt X/Y^D$ with a sufficiently large fixed $D$.
+
+This removes the possible exceptional shifts from the earlier comparison. It still allows both self-correlations to vanish asymptotically at the same shifts. The fixed-split lower bound requires a separate argument.
+
 ## Keeping finitely many even layers
 
 [Truncation of the signed weight](EVEN_TAIL.md) keeps only composites with $2,4,\ldots,2\lfloor r/2\rfloor$ distinct prime factors. One can also require squarefreeness and every prime factor to be at least $X^{\exp(-r/12)}$. For either truncation the cross count, the negative tail and the clipped coefficients in Euclidean norm have upper-limit errors $O(e^{-r/2448})$ compared with the corresponding prime tests. There is no main term to subtract. The weights can have either sign, and the estimate gives no numerical guarantee for small $r$.
@@ -48,7 +62,7 @@ The proofs use [absolute bounds near the square-root cutoff](SMOOTH_END.md) and 
 
 [Transfer of the clipped test](EVEN_SPECTRUM.md) gives an explicit signed sequence $V$ supported on odd composites with an even number of distinct prime factors. It preserves the normalized cross count, the negative tail $N_5$, and the full vector used in $E_X$, up to errors tending to zero. The vector estimate is uniform for shift sets selected after seeing the coefficients.
 
-The comparison also applies to individual displacements. For each fixed $\epsilon>0$ and $0<\delta<1$, at most $O_{\epsilon,\delta}(Y(1+\log Y)^{10})$ shifts throughout $0<|h|\le X^{1-\delta}$ have $|m_F(h)-m_V(h)|>\epsilon$, with $m_J(h)=(2/X)\sum_n J(n)J(n+h)$. Both counts at an ordinary shift may still differ substantially from the predicted local product.
+The earlier estimate in [§5](EVEN_SPECTRUM.md#5-individual-shifts-and-the-signed-fourth-moment) bounds a sum of squared errors across displacements. This remains useful for the four-power test, whose signed weights have growing total variation. The individual version above works even at a single specified displacement.
 
 [Two norm estimates](UNITARY_NORMS.md) control the transfer error before and after averaging with opposite signs on the bands. Proving a sufficiently small negative tail for $V$ or a positive cross count for $V$ remains open.
 
