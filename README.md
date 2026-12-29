@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 508 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 531 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -42,6 +42,14 @@ $$
 $$
 
 Here $\mathcal D$ contains the cross differences with both signs. The proof uses [a smooth divisor cutoff on squarefree integers](ODD_RESTRICTION.md) and matches the diagonal by choosing two densities with overlap two. The [absolute error estimates](ODD_TAILS.md) allow a truncation to finitely many odd factor counts. The signed upper bound $\limsup(N_\times-0.400274E_\times)\le0.0340367$ remains **open**.
+
+## How much negative mass must remain?
+
+[The sign bound](SIGN_COST.md) applies to $H(n)=\sum_{d\mid n}\lambda_X(d,\log(n/X))$ on odd squarefree integers in $I$, with divisor support $d\le X^{6/11}$, $\lambda_X(1,t)=1$ and the stated size and variation bounds. If $(Y/X)\sum H(n)=o(1)$ then the composite weight $O=\mathbf1_{\mathbb P}-H$ satisfies
+$$
+              \liminf_X \frac YX\sum_n(-O(n))_+>0.00626596849 .
+$$
+This obstruction allows even numbers of prime factors. With [absolute cancellation on even factor counts](DIVISOR_RIGIDITY.md), one can also recover the short divisor coefficients locally in mean absolute error by [a lemma on deletion sums](DELETION_SUM.md). These results explain some limitations of sign changes in the composite formula. They do not estimate a shifted product.
 
 ## Necessary bounds on four even moments
 

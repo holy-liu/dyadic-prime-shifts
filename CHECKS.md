@@ -35,6 +35,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 RestrictionChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 MomentFloorChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 OddFactorChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 SignCostChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -99,7 +100,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [MomentFloorChecks.lean](MomentFloorChecks.lean) checks 23 finite inequalities and identities for the binary decomposition, local products, class normalizations, moment supports and numerical implications.
 
-[OddFactorChecks.lean](OddFactorChecks.lean) checks 24 finite steps including reindexing by an involution, even-factor cancellation, the sign on three factors, grouping the factors, the mixed diagonal and the spectral comparisons. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[OddFactorChecks.lean](OddFactorChecks.lean) checks 24 finite steps including reindexing by an involution, even-factor cancellation, the sign on three factors, grouping the factors, the mixed diagonal and the spectral comparisons.
+
+[SignCostChecks.lean](SignCostChecks.lean) checks 23 finite identities and inequalities for deletion sums, the five-factor mass, parity balance and the integral bound. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -132,6 +135,7 @@ python -B check_sifted.py
 python -B check_restriction.py
 python -B check_moment_floors.py
 python -B check_odd_factors.py
+python -B check_sign_cost.py
 ```
 
 Expected output includes
@@ -255,6 +259,8 @@ Conditional P bounds > 0.06305765 0.07493803
 Reflection checks 4002 mixed diagonal 2
 Signed subset checks 29580 factor merges 22640
 Balanced odd coefficients 2 -6 20 -70
+Five-factor row identity and merging costs checked
+0.00626596849 < five-factor cost < 0.00626596890
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -308,6 +314,8 @@ Balanced odd coefficients 2 -6 20 -70
 [Moment floor checks](check_moment_floors.py) test binary reductions, the class projection against direct enumeration, the thirteen-prime lower sum, and the necessary bounds on four even moments.
 
 [Odd factor checks](check_odd_factors.py) test reflection, overlap, the signed subset sum on partitions, the balanced coefficients and the three-block grouping. The example polynomial density tests finite identities only.
+
+[Sign cost checks](check_sign_cost.py) verify the grouping identity and enclose the five-factor integral using exact rational simplex moments and a geometric remainder.
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 
