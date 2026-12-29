@@ -24,6 +24,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 WindowChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 FarPhaseChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 BlockChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 MatrixChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -66,7 +67,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [FarPhaseChecks.lean](FarPhaseChecks.lean) checks 17 finite steps for the far phase estimate. They include equality of sums of two powers, the sign of the common-period product, the cone inequalities and the exponents in the bilinear and density estimates.
 
-[BlockChecks.lean](BlockChecks.lean) checks 22 finite steps for the deletion theorem and upper bound, including the possible residual letters, moment polynomials, the pointwise clip, square completion and numerical implications. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[BlockChecks.lean](BlockChecks.lean) checks 22 finite steps for the deletion theorem and upper bound, including the possible residual letters, moment polynomials, the pointwise clip, square completion and numerical implications.
+
+[MatrixChecks.lean](MatrixChecks.lean) checks 24 finite steps, including the binary carries for a triple of cross differences, projection inequalities, a quartic majorant and both numerical implications. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -88,6 +91,7 @@ python -B check_cells.py
 python -B check_window.py
 python -B check_far_phase.py
 python -B check_block.py
+python -B check_matrix.py
 ```
 
 Expected output includes
@@ -160,6 +164,11 @@ Cross 312 within 288 triple cases 4 separated signs 2510
 Fourth coefficient > 1.4068200329 square cost > 0.9895713025
 Upper cost < 0.0140867545 signed threshold > 3.9538093281
 Positive squares > 4.0671530741 8.2686885280 4.2026454824
+Cross rows checked 8190
+Mean square > 2.0665040307 Rayleigh bound > 3.8241059125
+Failure forces U2 > 11.2261352139 U4 > 302.7978318504
+Cost < 0.0233340832 permitted margin > 25.369
+Cost < 0.0225371391 permitted margin > 24.820
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -191,6 +200,8 @@ Positive squares > 4.0671530741 8.2686885280 4.2026454824
 [The binary pressure check](check_far_phase.py) uses NumPy to generate and verify integer bounds on the transfer operator. The one-sided word counts, two-record calculation and their relation to [the far phase estimate](FAR_PHASE.md) are explained in [Binary Pressure](BINARY_PRESSURE.md). The counts of boxes may depend on which valid directions the floating proposals select.
 
 [The full block check](check_block.py) enumerates marked pairs, triple cancellations and separated four-power frequencies. It checks the exponential moment polynomials and uses rational bounds for all constants in [the upper estimate](BLOCK_UPPER.md).
+
+[The matrix check](check_matrix.py) verifies the neighbor formula on small blocks, bounds the limiting mean square of the local factor with positive integer tables, and certifies the constants in [the sparse test](SPARSE_TAIL.md).
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 

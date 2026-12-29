@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 271 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 295 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,18 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Testing all weighted subsets of shifts
+
+The [Gram matrix after deletion](SHIFT_MATRIX.md) uses counts outside the prescribed displacements. If $P\to0$, its off-diagonal part must have a largest eigenvalue with lower limit above $3.82410$. [The small-denominator calculation](LOW_ARCS.md) gives the rational contribution to the clipped vector on the whole block. It also removes that part from the negative tail.
+
+A [fourth-degree majorant](SPARSE_TAIL.md) gives a separate sufficient test on sums of at most eight signed powers. For the retained prime-pair errors $U_2,U_4$ defined there, failure would force
+
+$$
+                    \liminf U_2>11.226135,\qquad \liminf U_4>302.7978.
+$$
+
+The stronger estimate $\limsup(U_4-948.79762 E^\circ_X)\le25.369$ would give the upper bound $0.0340367$ for the corrected negative tail. These upper estimates on prime-pair errors are open.
 
 ## An upper bound from the full cross block
 
