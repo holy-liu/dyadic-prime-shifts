@@ -12,6 +12,7 @@ lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 D
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 TranslationChecks.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 ResidualChecks.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 ArcChecks.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 UnitaryChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -30,7 +31,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [ResidualChecks.lean](ResidualChecks.lean) has 14 lemmas with individual axiom reports. These cover the change of cutoff, the centered second moment, the correction moments, a finite Cauchy–Schwarz inequality and numerical implications.
 
-[ArcChecks.lean](ArcChecks.lean) has 10 lemmas for the exponent margins, rounding on the periodic part of an orbit, the comparison of extra factors, the overlap count and scalar implications. All four files report only axioms from the same list above. The analytic prime distribution arguments are written proofs.
+[ArcChecks.lean](ArcChecks.lean) has 10 lemmas for the exponent margins, rounding on the periodic part of an orbit, the comparison of extra factors, the overlap count and scalar implications.
+
+[UnitaryChecks.lean](UnitaryChecks.lean) has 10 lemmas including the cancellation for odd numbers of blocks, the two-block value, the range of the remaining modulus and Euler factor identities. All five files report only axioms from the same list above. The analytic prime distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -40,6 +43,7 @@ python -B check_shifts.py
 python -B check_deletion.py
 python -B check_residual.py
 python -B check_arcs.py
+python -B check_unitary.py
 ```
 
 Expected output includes
@@ -59,6 +63,10 @@ Signed fourth moments through N = 18, prime projections checked: 544
 Both complementary thresholds checked
 Gauss traces through q = 75, CRT residue tests: 15120
 Orbit rounding through q = 210, determinant fibers through q = 45
+Prime-power block identities through n = 60000
+Powerful modulus pairs: 7355
+Signed four-power weights through N = 22
+Signed conductor decompositions: 3919
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -68,6 +76,8 @@ Orbit rounding through q = 210, determinant fibers through q = 45
 [The residual script](check_residual.py) checks the new margins with rational Taylor bounds, expands finite local products both directly and by divisors, counts signed orbit energies and verifies the prime projection inequality on small moduli. It compares the signed fourth moment with an independent convolution of shifted prime indicators. These checks do not establish the missing asymptotic upper bounds.
 
 [The arc script](check_arcs.py) checks the thresholds with rational Taylor bounds and tests the Gauss sum factors on several real characters by exact traces. It enumerates residue fibers and compares squared discrepancies with the rounding bound for odd and even denominators. The checks do not evaluate any asymptotic zero-density theorem.
+
+[The unitary divisor script](check_unitary.py) uses exact coefficients of logarithms of primes to compare two divisor expansions. It also checks the modulus parametrization in both directions, the multiplicity of signed four-power shifts and the conductor expansion for finite prime progressions. It does not test the asymptotic size of the even-factor correlation.
 
 ## 3. Synchronized layers
 
