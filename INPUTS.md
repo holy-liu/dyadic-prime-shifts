@@ -10,6 +10,8 @@ We use the notation and measures from [Clipping](CLIPPING.md#1-notation). The co
 
 Assume that from every sequence $X\to\infty$ we can extract a subsequence and find real weights $Z$ supported on $I$ with the following properties.
 
+[The full profile in Window](WINDOW.md) supplies these comparison estimates with a larger mass. It uses a different selection of products from the initial construction recorded below. For the fixed moments in [the full-tail inequality](WINDOW_TAIL.md) one can use the central profile instead.
+
 * $\omega_F(\mathbb T)=1+o(1)$, by the prime number theorem.
 * For $(J,J')=(F,Z),(Z,F),(Z,Z)$, the masses of $\omega_{J,J'}$ tend to the same $\theta\ge0.500343$. For each fixed $A>0$, their Fourier coefficients at $0<|h|\le X^{3/4}$ are $O_A(Y^{-A})$ uniformly.
 * For $0<|h|\le4\sqrt X$ the coefficients of $\omega_F$ are $O((1+\log Y)/Y)$.

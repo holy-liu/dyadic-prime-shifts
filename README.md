@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 209 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 232 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,18 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## A larger comparison at the central scale
+
+[The new comparison weight](WINDOW.md) gives a Gaussian contribution of mass above $0.5023797$ for the shifts needed in fixed moments, and above $0.5014088$ in a second version valid throughout $0<|h|\le X$. The argument uses [a two-group allocation after setting aside a prefix](WINDOW_SHIFTS.md) and [two corrections to the diagonal norm](WINDOW_NORM.md).
+
+Write $N_5^*$ for the whole negative tail beyond 5 on the scale $t=Yu$. Keeping the square in the variance bound gives
+
+$$
+ \liminf_X\big(P+N_5^*-0.401912 E_X-0.064922 E_X^2\big)>0.0391634 .
+$$
+
+[The two margins](WINDOW_TAIL.md) distinguish the open upper estimate sufficient for the fixed split from the stronger one that would also bound the shorter tail $N_5$ at $0.0340367$. Neither upper estimate follows from this lower bound.
 
 ## Lower bounds within the bands
 

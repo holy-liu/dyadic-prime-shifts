@@ -1,6 +1,6 @@
 # Reproducing the checks
 
-Run the commands from the repository root. The Python scripts use the standard library. Use Python 3.10 or newer with assertions enabled. The layer check also needs Clang or GCC with C11 and signed `__int128` support. It compiles and runs a temporary executable locally.
+Run the commands from the repository root. The window check needs NumPy. The other Python scripts use the standard library. Use Python 3.10 or newer with assertions enabled. The layer check also needs Clang or GCC with C11 and signed `__int128` support. It compiles and runs a temporary executable locally.
 
 ## 1. Lean
 
@@ -21,6 +21,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 RankChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 FiberChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 CellChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 WindowChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -57,7 +58,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [FiberChecks.lean](FiberChecks.lean) checks 19 finite lemmas on the weighted row bound, the energy remainder, a weighted mean square, the sign constraint, the eight-factor formula and constants.
 
-[CellChecks.lean](CellChecks.lean) checks 17 finite lemmas including the lcm grouping equivalence, the projection identity in a finite probability space, the nonnegative diagonal, the conditional maximum and the product constraint. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[CellChecks.lean](CellChecks.lean) checks 17 finite lemmas including the lcm grouping equivalence, the projection identity in a finite probability space, the nonnegative diagonal, the conditional maximum and the product constraint.
+
+[WindowChecks.lean](WindowChecks.lean) checks 23 finite results, including the two-group allocation for an arbitrary list of cells, deletion of factors, the sizes used in the convolution and completion estimates, the two projection bounds and the nonlinear energy term. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -76,6 +79,7 @@ python -B check_absolute.py
 python -B check_rank.py
 python -B check_fibers.py
 python -B check_cells.py
+python -B check_window.py
 ```
 
 Expected output includes
@@ -136,6 +140,11 @@ Signed fourth moment > 0.432085294706
 P at 0.432 > 0.000017461742
 Single band masks 8878 with positive correction 1233
 Single band total > 1.302762072769 pair mean > 0.609614892209
+Direct subset check 45 positive windows and 18 density cells
+Singleton < 0.000141022354 clipping < 0.000152942340
+Central mass > 0.002644333897 share > 0.502379779162
+Full mass > 0.001658569718 share > 0.501408863011
+Joint lower > 0.039163425759 deletion cost < 0.033314843757
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -161,6 +170,8 @@ Single band total > 1.302762072769 pair mean > 0.609614892209
 [The fiber script](check_fibers.py) verifies the lower sum for the eight-factor integral by rational arithmetic, including its normalization and the resulting threshold. It imports bounds from the critical interval and rank scripts. It also checks the eight-block identity on integer samples, the energy decomposition on finite arrays and the shift counts through length 40.
 
 [The center script](check_cells.py) verifies the periodic estimate in [the cell calculation](CELL_PERIOD.md). It uses nonnegative integer coefficients rounded down, with independent direct enumeration on a smaller period. It imports the order and prime helpers from the clipping check, the logarithm interval from the critical check and formatting and rounding helpers from the rank check.
+
+[The window calculation](check_window.py) uses NumPy for the fixed-width integer tables. It checks the two capacity profiles, enumerates small subsets to check the transfers and bounds both corrections with common outward rounding. It uses exact fractions for the final bounds in [the tail calculation](WINDOW_TAIL.md).
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 
