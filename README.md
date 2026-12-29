@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 249 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 271 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,18 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## An upper bound from the full cross block
+
+[Deleting the target pair counts](FULL_BLOCK.md) changes the clipped coefficients by a vector of norm $o(1)$ on the **entire** cross block. The result extends to $o((\log X)^4)$ nonzero shifts outside the two within-band blocks. [The row formula and a four-power test](BLOCK_RESPONSE.md) describe the exceptions.
+
+[The resulting upper estimate](BLOCK_UPPER.md) uses the retained input data. In particular, if $P\to0$, a sum $L_X^+$ of squared positive deviations of the clipped coefficients must satisfy
+
+$$
+      \liminf (L_X^+-8.2686 Q_X-4.2026 Q_X^2)>4.06715 ,
+$$
+
+where $Q_X$ includes the original small-set energy and a centered square at zero, both evaluated after deletion. The note gives a separate sufficient upper bound for $N_5-0.400274 E_X$. Proving the remaining inequality is open.
 
 ## The original shorter tail
 
