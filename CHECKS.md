@@ -30,6 +30,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 EscapeChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 RegionChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 EllipseChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 GroupedChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -84,7 +85,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [RegionChecks.lean](RegionChecks.lean) checks 26 finite identities and inequalities in the two cutoff ranges, the level multiplicity bound, the support calculation and the mixed mean square.
 
-[EllipseChecks.lean](EllipseChecks.lean) checks 24 finite identities and inequalities for the weighted projections, the ellipse, the linear and quartic tests, and numerical margins. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[EllipseChecks.lean](EllipseChecks.lean) checks 24 finite identities and inequalities for the weighted projections, the ellipse, the linear and quartic tests, and numerical margins.
+
+[GroupedChecks.lean](GroupedChecks.lean) checks 23 elementary identities, exponent inequalities, the single-interval formula and constants for the shift range up to exponent $6/11$. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -112,6 +115,7 @@ python -B check_base.py
 python -B check_escape.py
 python -B check_region.py
 python -B check_ellipse.py
+python -B check_grouped.py
 ```
 
 Expected output includes
@@ -210,6 +214,14 @@ Linear bound > 0.0635528418
 Quadratic bound > 0.0624894196
 Conditional lower limit > 0.0295161418
 Deleted-shift margin > 0.0302379418
+Range 1 vertices 12 at one 0
+Range 2 vertices 15 at one 2
+Range 3 vertices 8 at one 1
+Determinant tests 26406 full part exceeds gcd 3546
+Hecke inversion tests 6400, column squares 24
+J < 0.382476497, r < 0.48822932
+Lower bounds > 0.0684881273 0.0684229025 0.0672855568
+Conditional margin > 0.0343862025
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -253,6 +265,8 @@ Deleted-shift margin > 0.0302379418
 [Rational vertex enumeration and period tests](check_region.py) check the exponent maxima independently, the common divisor estimate and the finite divisor-pair counts used in [the two-cutoff theorem](DIVISOR_REGION.md).
 
 [Rational interpolation and polynomial bounds](check_ellipse.py) certify the integral, two intercepts and the Bernstein coefficients in [the new lower bound](ELLIPSE.md).
+
+[Grouped frequency checks](check_grouped.py) verify the exponent regions, the role of the full part on level primes, Hecke polynomial identities and the constants in [the longer interval test](LONGER_INTERVAL.md).
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 

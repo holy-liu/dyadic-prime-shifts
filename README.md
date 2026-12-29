@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 394 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 417 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -30,20 +30,22 @@ $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
 
-## A stronger lower bound at cutoff 5
+## The clipped lower bound for dyadic differences
 
-[The ellipse inequality](ELLIPSE.md) gives the following bounds for actual primes with the [original shorter tail and nonzero shifts](CLIPPING.md#1-notation).
+[The extended calculation](LONGER_INTERVAL.md) gives the following bounds for actual primes with the [original shorter tail and nonzero shifts](CLIPPING.md#1-notation).
 
 $$
  \begin{aligned}
- \liminf_X(P+N_5-0.400274 E_X)&>0.06355284,\\
- \liminf_X(P+N_5-0.401912 E_X-0.064922 E_X^2)&>0.062489.
+ \liminf_X(P+N_5-0.400274 E_X)&>0.06842290,\\
+ \liminf_X(P+N_5-0.401912 E_X-0.064922 E_X^2)&>0.06728555 .
  \end{aligned}
 $$
 
-Both remain valid with a [larger energy](MIXED_ENERGY.md) that includes extra squares from mixed prime and divisor counts. The same extra divisor vector improves the bound even with no nonzero shifts. The proof uses a spectral estimate of Pascadi through the two-cutoff argument below.
+Both hold with additional nonnegative squares from mixed prime and divisor counts. The proof uses an [ellipse inequality](ELLIPSE.md) and [simultaneous projections](MIXED_ENERGY.md) with the extra integration interval extended from $[1/2,13/24]$ to $[1/2,6/11]$.
 
-The **upper bound remains open**. If $\limsup_X(N_5-0.400274 E_X)\le0.0340367$, these results imply $\liminf_X P>0.02951614$. For positivity alone it would now suffice to replace $0.0340367$ by $0.06355284$.
+The **upper bound remains open**. If $\limsup_X(N_5-0.400274 E_X)\le0.0340367$, these results imply $\liminf_X P>0.03438620$. For positivity alone it would now suffice to replace $0.0340367$ by $0.06842290$.
+
+[The larger cutoff region](SIX_ELEVENTHS.md) holds for $0<|h|\le X^{6/11}$ with both divisor exponents at most $13/22$ and sum strictly below $12/11$. It includes all dyadic shifts needed above. The proof [groups two frequencies](GROUPED_FREQUENCIES.md) before Kuznetsov and uses [a fourth moment of Hecke coefficients](HECKE_COLUMN.md) to handle the multiplier.
 
 ## Two moving divisor cutoffs
 
