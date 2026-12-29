@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 461 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 484 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,19 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Necessary bounds on four even moments
+
+[The new matrix bound](DYADIC_MATRIX.md) applies on every fixed residue class to any set of shifts formed from a bounded number of signed powers of two. It uses [uniform even moments for arbitrary coefficients](SIGNED_MOMENTS.md) and the mixed restriction estimate below.
+
+If $P\to0$ along any sequence, the [corrected moments after deleting the cross differences](MOMENT_FLOORS.md) must satisfy
+
+$$
+    \liminf U_2>12.64877487,\qquad \liminf U_4>415.63957,\qquad
+    \liminf U_6>12116.78,\qquad \liminf U_8>207319.48 .
+$$
+
+This uses [a conditional second moment at thirteen primes](CLASS_PERIOD.md). The smaller statistic $U_2$ uses raw prime counts only at differences of two cross differences, omitting the diagonal and the cross differences themselves. An **open** bound $\limsup U_2\le11$ would imply $\liminf P>0.07493803$.
 
 ## Squaring mixed errors at individual shifts
 
