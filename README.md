@@ -1,10 +1,10 @@
 # Prime pairs at differences of powers of two
 
-**English research note · 29 December 2026 · holy-liu**
+**English research note · 30 December 2026 · holy-liu**
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 156 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 173 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,18 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Where the square mass goes
+
+[The exact distribution by number of prime factors](RANK_MASS.md) concerns the signed composite weight $V$ below. The layers with two, four and six prime factors together carry $96.14057\%$ of its limiting square mass. Keeping all even layers through ten leaves $0.75123\%$ or less. The limiting mass above even rank $r$ is asymptotic to $64(2/3)^r/(15\pi^2)$. These are single-position statistics.
+
+[The joint variance inequality](RANK_CLIP.md) uses the separate correlations of a true prime with each layer. Denote their squared deviation from proportionality by $\mathcal Q_r$ with the weights specified there. For the original nonzero-shift energy $E_X$ we get
+
+$$
+ \liminf_X(P+N_{4.9965}^*-0.400274 E_X-0.200137\mathcal Q_r)>0.0340617.
+$$
+
+The proof uses [orthogonality to the Ramanujan sum](RANK_PROJECTION.md). For a cutoff by number of factors alone, [explicit errors for the clipped vector](RANK_CLIP.md#3-explicit-euclidean-errors) decay as $O((2/3)^{r/2})$. [The absolute mass calculation](ABSOLUTE_MASS.md) also bounds the discarded prime versus composite correlation at each nonzero displacement by $O(r^{5/4}(2\sqrt2/3)^r)$ after division by the local factor and passage to the upper limit. An upper bound for the negative tail or a positive lower bound for the fixed split remains open.
 
 ## A comparison at every nonzero shift
 
