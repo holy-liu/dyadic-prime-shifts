@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 417 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 441 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -30,22 +30,24 @@ $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
 
-## The clipped lower bound for dyadic differences
+## One prime and a moving divisor cutoff
 
-[The extended calculation](LONGER_INTERVAL.md) gives the following bounds for actual primes with the [original shorter tail and nonzero shifts](CLIPPING.md#1-notation).
+[The mixed limit law](MIXED_LAW.md) gives joint Gaussian band moments when one of the two integer weights is the actual prime indicator times $Y$ and the other is a difference of logarithmic divisor weights. The upper cutoff exponent can be any fixed $c<6/11$. [The arithmetic form](MIXED_LAW.md#4-an-arithmetic-form-with-an-actual-prime) averages a signed error over the cross differences **before** squaring over translations.
+
+The key step [restricts a centered polynomial in the band sums](SIFTED_MULTIPLIER.md) to the integers coprime to a fixed primorial. It uses the [pure divisor estimates on each residue class](RESIDUE_LAW.md), followed by the distribution of a single free power of two modulo each prime.
+
+For actual primes this gives [two bounds at the original clipping level](SIX_MARGINS.md) with $E_X$ the [squared nonzero coefficients](CLIPPING.md#1-notation) and $R_{5,X}$ a sum omitting all differences of two powers.
 
 $$
  \begin{aligned}
- \liminf_X(P+N_5-0.400274 E_X)&>0.06842290,\\
- \liminf_X(P+N_5-0.401912 E_X-0.064922 E_X^2)&>0.06728555 .
+ \liminf_X(P+N_5-0.44 E_X-0.085184 E_X^2)&>0.1472557053,\\
+ \limsup_X(N_5^*-R_{5,X})&<0.0312452623 .
  \end{aligned}
 $$
 
-Both hold with additional nonnegative squares from mixed prime and divisor counts. The proof uses an [ellipse inequality](ELLIPSE.md) and [simultaneous projections](MIXED_ENERGY.md) with the extra integration interval extended from $[1/2,13/24]$ to $[1/2,6/11]$.
+The **upper bound on the prime tail remains open**. The estimate $\limsup_X(N_5-0.400274 E_X)\le0.0340367$ would now imply $\liminf_X P>0.1132190053$. An upper limit at most $0.0027914377$ for $R_{5,X}-0.400274 E_X$ would suffice for both conclusions.
 
-The **upper bound remains open**. If $\limsup_X(N_5-0.400274 E_X)\le0.0340367$, these results imply $\liminf_X P>0.03438620$. For positivity alone it would now suffice to replace $0.0340367$ by $0.06842290$.
-
-[The larger cutoff region](SIX_ELEVENTHS.md) holds for $0<|h|\le X^{6/11}$ with both divisor exponents at most $13/22$ and sum strictly below $12/11$. It includes all dyadic shifts needed above. The proof [groups two frequencies](GROUPED_FREQUENCIES.md) before Kuznetsov and uses [a fourth moment of Hecke coefficients](HECKE_COLUMN.md) to handle the multiplier.
+[The cutoff region](SIX_ELEVENTHS.md) holds for $0<|h|\le X^{6/11}$ with both divisor exponents at most $13/22$ and sum strictly below $12/11$. The proof [groups two frequencies](GROUPED_FREQUENCIES.md) before Kuznetsov and uses [a fourth moment of Hecke coefficients](HECKE_COLUMN.md) to handle the multiplier. An earlier [ellipse argument](LONGER_INTERVAL.md) uses only the overlap at shift zero and gives a weaker bound.
 
 ## Two moving divisor cutoffs
 
