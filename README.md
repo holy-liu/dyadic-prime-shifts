@@ -58,6 +58,8 @@ for some admissible sequence of shift sets. No lower bound away from zero for $E
 
 ## Relation to earlier work
 
-The classical Romanoff problem studies the density of integers with a representation $p+2^k$. See [Elsholtz and Schlage-Puchta](https://www.mathematik.uni-rostock.de/storages/uni-rostock/Alle_MNF/Mathematik/Struktur/Lehrstuehle/Algebra/papers/Rom6k.pdf) and the short-interval variant of [Ding and Verwee](https://arxiv.org/abs/2602.14368). A lower bound for either individual representation set leaves the intersection undetermined.
+The classical Romanoff problem studies the density of integers with a representation $p+2^k$. In [On Romanov's constant](https://doi.org/10.1007/s00209-017-1908-x), Elsholtz and Schlage-Puchta also prove that for every fixed positive integer $r$, a positive proportion of integers have at least $r$ distinct representations (Theorem 3). That theorem puts no restriction on how the exponents are distributed across our two bands. Even many representations could all lie on one side of the prescribed split. The statistic $J_A(m)J_B(m)$ counts exactly the pairs that cross it.
+
+[Ding and Verwee](https://arxiv.org/abs/2602.14368) study a related short-interval question for Romanoff-type sumsets. A lower bound for the number of integers represented in each band separately would still leave the size of their intersection undetermined.
 
 The Linnik–Goldbach literature studies sums of two primes with extra powers of two. See [Johnston and Trudgian](https://arxiv.org/abs/2605.17825), [Li and Liu](https://arxiv.org/abs/2610.15784) and [Han](https://hexagonmath.org/2612.06076v1). We draw on techniques for lacunary exponential sums and on Han's numerical table. The conclusions here concern differences of powers and do not imply the binary Goldbach conjecture.
