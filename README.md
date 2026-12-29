@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 173 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 192 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,14 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Testing each multiplier separately
+
+[The prime fibers](PRIME_FIBERS.md) group a composite $dq$ by the actual value of $d$, with $q$ its largest prime factor and all factors above a fixed small power of $X$. For each prescribed nonzero even displacement in a power range, the weighted mean absolute error in the sum of the prime and signed composite statistics tends to zero. The absolute value is taken separately at each multiplier. [A simultaneous variance bound](FIBER_ENERGY.md) controls the clipped coefficients over the fibers and the chosen shifts together.
+
+[Eight prime factors](EIGHT_BLOCKS.md) give a strict gap in a related mean square. At equal logarithmic sizes their signed weight is $-5$ in units of the prime weight. The relative deficit of a nonnegative prime count cannot fall below $-1$. Integrating the resulting discrepancy over a neighborhood of this point gives a contribution greater than $0.0002284$.
+
+If $P$ tends to zero, [a test on differences of two cross-band shifts](CROSS_SQUARE.md) must have lower limit greater than $11.155633$. This test uses prime pairs at other displacements and retains the within-band differences. Its upper bound remains open.
 
 ## Where the square mass goes
 

@@ -19,6 +19,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 CriticalChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 AbsoluteChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 RankChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 FiberChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -51,7 +52,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [AbsoluteChecks.lean](AbsoluteChecks.lean) checks 16 finite lemmas including Cauchy–Schwarz with different tests at the two ends, the cost of two local classes, the threshold for shared primes and the exponent margins.
 
-[RankChecks.lean](RankChecks.lean) checks 17 finite lemmas on the scalar integral kernels, the geometric ratio, weighted centering, the two-group inequality, the extra coefficient in the lower estimate and the clipped-vector errors. All eleven files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[RankChecks.lean](RankChecks.lean) checks 17 finite lemmas on the scalar integral kernels, the geometric ratio, weighted centering, the two-group inequality, the extra coefficient in the lower estimate and the clipped-vector errors.
+
+[FiberChecks.lean](FiberChecks.lean) checks 19 finite lemmas on the weighted row bound, the energy remainder, a weighted mean square, the sign constraint, the eight-factor formula and constants. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -68,6 +71,7 @@ python -B check_even_tail.py
 python -B check_critical.py
 python -B check_absolute.py
 python -B check_rank.py
+python -B check_fibers.py
 ```
 
 Expected output includes
@@ -114,6 +118,11 @@ k  mass interval  tail interval  mixed upper  self upper
 10 0.009453931640 0.009453931641 0.007512223450 0.007512223451 0.152929791 0.305282459
 20 0.000162515976 0.000162515977 0.000130007702 0.000130007703 0.020155587 0.040309863
 Integral block tests: 94
+Eight-factor contribution > 0.000228458761
+Cross square threshold > 11.155633375023
+Eight-block identities 1225 including triple crossings 700
+Simultaneous energy identities 81
+Cross-band deletion checks through length 40
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -135,6 +144,8 @@ Integral block tests: 94
 [The absolute truncation script](check_absolute.py) checks both exponential rates by rational arithmetic, counts products with a selected prime-power block, tests the sieve in the free variable and verifies the two-test inequality on finite arrays. It imports three helpers from the critical interval script. These checks do not bound the size of the implicit constants.
 
 [The rank script](check_rank.py) encloses the mass of each even rank through 20, the omitted square mass and the two vector error constants. The output sample includes three rows of the table. The script uses integers and rational intervals for the reciprocal sums, the tail integrals, the Machin formula for $\pi$, the logarithms and the square roots. It imports the logarithm bounds from the critical interval script. The asymptotic identifications of the constants are separate written arguments.
+
+[The fiber script](check_fibers.py) verifies the lower sum for the eight-factor integral by rational arithmetic, including its normalization and the resulting threshold. It imports bounds from the critical interval and rank scripts. It also checks the eight-block identity on integer samples, the energy decomposition on finite arrays and the shift counts through length 40.
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 
