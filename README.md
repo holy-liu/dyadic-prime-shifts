@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 484 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 508 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,19 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## A formula using two signed composite weights
+
+[The new transfer](ODD_CROSS.md) recovers the fixed-split statistic $P$ and the clipped quantities from two different weights on **odd squarefree composites with an odd number of prime factors**, at least three. Fix any $1/2<\theta<6/11$. Every prime factor of a retained integer $n$ is smaller than $n^\theta$. The [coefficients](ODD_FACTORS.md) on three prime factors are nonnegative. On five factors they can be negative.
+
+Let $m_{12}$ be the cross count of the two weights, and let $N_\times,E_\times$ use their real cross spectrum in the normalization of [the transfer](ODD_CROSS.md#1-statements). Then
+
+$$
+    P=\mathbb E_{h\in\mathcal D}m_{12}(h)+O(Y^{-1/2}),\qquad
+    N_5=N_\times+o(1),\qquad E_X=E_\times+o(1).
+$$
+
+Here $\mathcal D$ contains the cross differences with both signs. The proof uses [a smooth divisor cutoff on squarefree integers](ODD_RESTRICTION.md) and matches the diagonal by choosing two densities with overlap two. The [absolute error estimates](ODD_TAILS.md) allow a truncation to finitely many odd factor counts. The signed upper bound $\limsup(N_\times-0.400274E_\times)\le0.0340367$ remains **open**.
 
 ## Necessary bounds on four even moments
 

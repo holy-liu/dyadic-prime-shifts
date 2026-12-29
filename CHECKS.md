@@ -34,6 +34,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 SiftedChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 RestrictionChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 MomentFloorChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 OddFactorChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -96,7 +97,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [RestrictionChecks.lean](RestrictionChecks.lean) checks 20 finite steps for the two-frequency gap, the period projection, the weighted sum of squares and the exceptional shifts.
 
-[MomentFloorChecks.lean](MomentFloorChecks.lean) checks 23 finite inequalities and identities for the binary decomposition, local products, class normalizations, moment supports and numerical implications. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[MomentFloorChecks.lean](MomentFloorChecks.lean) checks 23 finite inequalities and identities for the binary decomposition, local products, class normalizations, moment supports and numerical implications.
+
+[OddFactorChecks.lean](OddFactorChecks.lean) checks 24 finite steps including reindexing by an involution, even-factor cancellation, the sign on three factors, grouping the factors, the mixed diagonal and the spectral comparisons. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -128,6 +131,7 @@ python -B check_grouped.py
 python -B check_sifted.py
 python -B check_restriction.py
 python -B check_moment_floors.py
+python -B check_odd_factors.py
 ```
 
 Expected output includes
@@ -248,6 +252,9 @@ Period 120 lower sums 1.278463108310 1.635895084790
 Sifted threshold > 14.39587674 eigenvalue > 4.27672767
 U2 U4 U6 U8 > 12.64877487 415.63957083 12116.78713566 207319.48731828
 Conditional P bounds > 0.06305765 0.07493803
+Reflection checks 4002 mixed diagonal 2
+Signed subset checks 29580 factor merges 22640
+Balanced odd coefficients 2 -6 20 -70
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -299,6 +306,8 @@ Conditional P bounds > 0.06305765 0.07493803
 [Restriction checks](check_restriction.py) use rational arithmetic to test the Ramanujan expansion, its projection on a residue class, the two local root patterns, the frequency gap and a convolution of translated differences.
 
 [Moment floor checks](check_moment_floors.py) test binary reductions, the class projection against direct enumeration, the thirteen-prime lower sum, and the necessary bounds on four even moments.
+
+[Odd factor checks](check_odd_factors.py) test reflection, overlap, the signed subset sum on partitions, the balanced coefficients and the three-block grouping. The example polynomial density tests finite identities only.
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 
