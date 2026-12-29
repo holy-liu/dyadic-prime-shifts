@@ -1,0 +1,66 @@
+# Reproducing the checks
+
+Run the commands from the repository root. The Python scripts use the standard library. Use Python 3.10 or newer with assertions enabled. The layer check also needs Clang or GCC with C11 and signed `__int128` support. It compiles and runs a temporary executable locally.
+
+## 1. Lean
+
+The [toolchain](lean-toolchain) specifies Lean 4.36.0. The [Lake configuration](lakefile.toml) pins [Mathlib at fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With Elan and Git available, use
+
+```sh
+lake exe cache get
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 DyadicChecks.lean
+```
+
+The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
+
+[DyadicChecks.lean](DyadicChecks.lean) contains 33 lemmas. The file ends with an axiom report for each. On the tested build the reports used at most `propext`, `Classical.choice` and `Quot.sound`.
+
+| Prefix | Count | Scope |
+| --- | ---: | --- |
+| `hh_` | 12 | Algebraic inequalities, telescoping with assumed layer bounds and an exact integer sum |
+| `ps_` | 10 | Finite sums, counting fibers, dilations and numerical margins |
+| `cb_` | 11 | Clipping, bounds for finite coefficient sets and scalar implications |
+
+The Lean statements take their hypotheses as arguments. For example, `hh_total` evaluates a table and `hh_contribution` uses bounds on successive layers. The file contains no formal proof of the required prime distribution estimates.
+
+## 2. Independent clipping and shifted examples
+
+```sh
+python -B check_clipping.py
+python -B check_shifts.py
+```
+
+Expected output includes
+
+```text
+Periodic lower bound > 1.2784733159593
+Clipping intercept > 0.0340367, slope > 0.400274
+Gram subsets 8192 difference sets 2036
+fiber counts, dilation, signed shifts and margins checked
+```
+
+[The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
+
+## 3. Synchronized layers
+
+```sh
+python -B check_layers.py
+```
+
+For an additional check against the data source, save the raw [integrals table from Aolin Han's repository](https://github.com/AolinHAN/Linnik-Goldbach-K3/blob/70309482945fc9009e916425d70f4536e67680e5/cert/results/integrals.txt) as `integrals.txt` and run
+
+```sh
+python -B check_layers.py integrals.txt
+```
+
+The optional argument checks the row parameters and selected fifth-column values in the 104-row table. The source used here has Git blob ID `332656dfde059a570ab8824193a5a44188988868`. The script compares the layer data with the Lean table, bounds the logarithms and square roots for the parameter tests, and runs [the C grid calculation](hermite_entropy.c) with [generated inputs](grid_inputs.py).
+
+Expected lines, in any order, include
+
+```text
+Hermite rows: 28 min strict log margin > 1012 * 10^-9
+layers: 62 cost: 974207096998 / 10^12, gap: 25792903002 / 10^12
+certified residual <= 853900 / 1000000 before angular interpolation
+```
+
+The grid calculation uses floating point to choose candidate parameters and integer inequalities to test them. It does not recompute the external simplex integrals. Interpolation to general phase distributions, the estimates in [Analytic inputs](INPUTS.md) and the passage to the fixed split are outside these checks.

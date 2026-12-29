@@ -1,0 +1,63 @@
+# Prime pairs at differences of powers of two
+
+**English research note · 29 December 2026 · holy-liu**
+
+Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
+
+This repository gives a conditional reduction to a signed Fourier estimate, a different reduction for exponents in matching residue classes, and a recurrence argument for nonzero shifts. It includes 33 finite Lean lemmas and numerical checks. The analytic estimates required by the reductions are listed explicitly. This is an AI-assisted working note, with no claim of peer review or priority.
+
+## The question
+
+Let $X$ be a large integer, $Y=\log X$ (natural logarithm), $L=\lfloor(\log_2 X)/2\rfloor$ and $K=\lfloor L/2\rfloor$. Set $A=\{1,\ldots,K\}$ and $B=\{K+1,\ldots,L\}$. For $m$ in $I=[X,2X)\cap\mathbb Z$ write
+
+$$
+J_A(m)=\#\{i\in A:m-2^i\text{ is prime}\},
+\qquad J_B(m)=\#\{j\in B:m-2^j\text{ is prime}\}.
+$$
+
+The desired estimate is
+
+$$
+\sum_{m\in I}J_A(m)J_B(m)\gg X.
+$$
+
+A collision $p+2^j=q+2^i$ gives $q-p=2^j-2^i$. Thus we can count pairs of primes in $I$ at these differences. Requiring both primes to lie in $I$ instead of the common sum changes the total by $O(\sqrt X\,Y^2)=o(X)$. For the normalized statistic
+
+$$
+P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
+       \#\{p\in I\cap\mathbb P:p+2^j-2^i\in I\cap\mathbb P\},
+$$
+
+the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## What the note establishes under its stated inputs
+
+| Sampling | Estimate | Interpretation |
+| --- | --- | --- |
+| Independent exponents | $\liminf(P+N_5-0.400274 E_X)>0.0340367$ | The clipped coefficient at zero shares a finite sum-of-squares bound with a growing set of nonzero shifts. [Derivation](CLIPPING.md) |
+| Matching exponent classes | $0.974207096998$ | Upper bound for the negative contribution **outside** a shrinking central region, conditional on the layer estimates. [Calculation](LAYERS.md) |
+| Matching classes with an extra shift | $C_r^+(\pm Q_j(n))>0.025$ | Simultaneous recurrence for a fixed number of nonconstant integer polynomials vanishing at zero. The parameter range may be as short as a constant times $(\log\log X)^3$. [Argument](SHIFTS.md) |
+
+Here $N_5$ is a one-sided negative tail. The correction $E_X$ is a sum of squares of nonzero Fourier coefficients after **two-sided** clipping. Both are defined in [Clipping, §1](CLIPPING.md#1-notation). The two sampling schemes use different measures. Their constants cannot be substituted for one another.
+
+The unresolved sufficient condition for the first row is
+
+$$
+\limsup_{X\to\infty}\big(N_5-0.400274 E_X\big)\le 0.0340367
+$$
+
+for some admissible sequence of shift sets. No lower bound away from zero for $E_X$ is assumed or obtained. The recurrence argument can discard the shift zero as an exception. It gives no conclusion for that shift.
+
+## Reading and reproducing the work
+
+1. [Clipping and a joint bound for shifted coefficients](CLIPPING.md) gives the main argument, including the order of the limits and the uniformity in the chosen shifts.
+2. [Analytic inputs and references](INPUTS.md) identifies where the constants come from and which estimates require further validation.
+3. [The synchronized layer calculation](LAYERS.md) explains the two sets of frequency tests and reproduces their numerical sum.
+4. [Finite sets and simultaneous polynomial shifts](SHIFTS.md) separates the counting argument from the analytic inputs.
+5. [Reproduction guide](CHECKS.md) lists the dependencies, commands, expected output and limits of the checks. [DyadicChecks.lean](DyadicChecks.lean) imports only Mathlib.
+
+## Relation to earlier work
+
+The classical Romanoff problem studies the density of integers with a representation $p+2^k$. See [Elsholtz and Schlage-Puchta](https://www.mathematik.uni-rostock.de/storages/uni-rostock/Alle_MNF/Mathematik/Struktur/Lehrstuehle/Algebra/papers/Rom6k.pdf) and the short-interval variant of [Ding and Verwee](https://arxiv.org/abs/2602.14368). A lower bound for either individual representation set leaves the intersection undetermined.
+
+The Linnik–Goldbach literature studies sums of two primes with extra powers of two. See [Johnston and Trudgian](https://arxiv.org/abs/2605.17825), [Li and Liu](https://arxiv.org/abs/2610.15784) and [Han](https://hexagonmath.org/2612.06076v1). We draw on techniques for lacunary exponential sums and on Han's numerical table. The conclusions here concern differences of powers and do not imply the binary Goldbach conjecture.
