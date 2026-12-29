@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 96 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 109 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -30,7 +30,15 @@ $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
 
-## A version supported on composites
+## Nonnegative weights on finitely many layers
+
+[The collection probability](OCCUPANCY.md) assigns weights $V_r$ to odd composites with between 2 and $r$ distinct prime factors. Each draw selects a prime-power block with probability proportional to its logarithm. The weight uses the chance that $r$ independent draws visit all the blocks. There are explicit corrections for the cross count and the negative tail. After those corrections the error in the upper limit is $O(r^3 2^{-r})$, taking $X$ to infinity first. The same construction preserves the clipped vector to within $O(r^{5/2}2^{-r})$ in Euclidean norm.
+
+[Estimates for individual differences](FINITE_PAIRS.md) use $D_r=V_{r+1}-V_r$, the weight for first finishing on draw $r+1$. For each sufficiently large fixed $r$, both the prime versus $D_r$ count and the $D_r$ versus $D_r$ count have positive lower bounds of the predicted order, uniformly at nonzero even $|h|\le X^{1-\epsilon}$ for every fixed $\epsilon>0$. Neither estimate treats a pair of primes.
+
+The proofs use [absolute bounds near the square-root cutoff](SMOOTH_END.md) and [formulas for general divisor profiles](SHORT_PROFILE.md). The lower bound still needed for $V_r$ against itself requires an excess over an explicit positive main term when $r>2$.
+
+## A signed version supported on composites
 
 [Transfer of the clipped test](EVEN_SPECTRUM.md) gives an explicit signed sequence $V$ supported on odd composites with an even number of distinct prime factors. It preserves the normalized cross count, the negative tail $N_5$, and the full vector used in $E_X$, up to errors tending to zero. The vector estimate is uniform for shift sets selected after seeing the coefficients.
 
