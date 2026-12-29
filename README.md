@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis. It includes 51 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis. It includes 65 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -30,6 +30,24 @@ $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
 
+## A test on four distinct powers
+
+[The signed fourth moment](FOURTH.md) is a test on only $O(Y^4)$ displacements. They have the form $2^i+2^j-2^k-2^l$ with all four indices distinct. We omit zero and all differences of two powers in the exponent range. Each index contributes a sign according to its side of the split.
+
+If $P$ tends to zero along any sequence, the signed average of the prime-pair errors, with the normalization in [§1](FOURTH.md#1-a-sufficient-estimate), has lower limit greater than $0.42618185$ on that sequence. An upper limit of $0.426$ would settle the fixed split. **The upper estimate is open.**
+
+[Cancellation of the complete local product](LOCAL_PRODUCT.md) shows that replacing the errors by the prime-pair counts themselves changes the normalized statistic by $o(1)$. This uses a finite-field additive energy bound and a separate estimate for composite moduli.
+
+## A bound using the nonzero shifts
+
+[Changing the negative cutoff](RESIDUAL.md) leaves the original clipped energy $E_X$ intact. With $D=4.9965$, let $N_D^*=\int(-u-D/Y)_+\,d\mu_F$. This includes the full negative tail. Using Bombieri–Vinogradov at level $1/2$ we obtain
+
+$$
+ \liminf_X(P+N_D^*-0.400274 E_X)>0.0340617.
+$$
+
+We also prove $\limsup_X(N_D^*-R_X)<0.0335018$ for [an explicit test](RESIDUAL.md#4-an-upper-comparison-off-all-dyadic-differences). The unproved upper limit $0.000534$ for $R_X-0.400274 E_X$ would imply both the desired upper bound on the smaller tail below and the fixed split. The lower bound for the larger tail does not by itself give a lower bound for the smaller one.
+
 ## A test using other prime differences
 
 [A criterion omitting every difference of two powers](ALL_DIFFERENCES.md) gives a new route using the prime number theorem in fixed progressions and an elementary upper sieve. Let $Q_X(1024)$ be the signed sum in [§5](ALL_DIFFERENCES.md#5-a-nearly-optimal-nonnegative-correction). It excludes the diagonal and every difference $2^i-2^j$ with both indices in $[1,L]$, including pairs within either band. The written argument gives
@@ -38,7 +56,7 @@ $$
  \liminf_X\big(P+Q_X(1024)\big)>0.41153.
 $$
 
-It would suffice to show $\limsup_X Q_X(1024)\le0.4115$. **That upper bound is open in this work.** The optimized cost is for the diagonal contribution only.
+The [half-Gaussian comparison](RESIDUAL.md#6-consequence-for-the-earlier-positive-correction) improves this lower bound to $0.84500224$ with the same test. Thus $\limsup_X Q_X(1024)\le0.845$ would suffice. This upper bound remains open. The optimality statement in the earlier argument concerns only the diagonal cost in a restricted class.
 
 [Shorter tests](ALL_DIFFERENCES.md#6-shorter-displacements-and-divisibility-by-a-power-of-two) suffice as well. One uses only displacements below $X^{3/8}$. Another has at most $O(X^{11/32})$ terms by imposing divisibility by a power of two. Each has its own weight and unproved threshold.
 

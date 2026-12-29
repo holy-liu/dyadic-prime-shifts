@@ -10,6 +10,7 @@ The [toolchain](lean-toolchain) specifies Lean 4.36.0. The [Lake configuration](
 lake exe cache get
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 DyadicChecks.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 TranslationChecks.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 ResidualChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -26,12 +27,15 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [TranslationChecks.lean](TranslationChecks.lean) has 18 further finite lemmas with the same axiom reporting. These include the sign and size of the balanced product multiplier, the first signed digit, fourth powers, stability of a sum of squares, the bounded ramp, the limiting moment equations at the chosen tilt, and scalar margins. The analytic identities and limiting estimates are written arguments.
 
+[ResidualChecks.lean](ResidualChecks.lean) has 14 lemmas with individual axiom reports. These cover the change of cutoff, the centered second moment, the correction moments, a finite Cauchy–Schwarz inequality and numerical implications. The only axioms in the three reports are from the same list above. The prime distribution arguments are written proofs.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
 python -B check_clipping.py
 python -B check_shifts.py
 python -B check_deletion.py
+python -B check_residual.py
 ```
 
 Expected output includes
@@ -45,11 +49,16 @@ Ramp and Haar constants enclosed. Local factors checked through W = 210.
 Tilted moments checked. At r = 1024 the threshold exceeds 0.41153.
 Deleted signed differences in finite Fourier test: 18
 Balanced words, lengths 2 through 11: 39466
+Residual lower > 0.0340617, upper cost < 0.0335018
+Fourth moment threshold > 0.42618185, positive correction > 0.84500224
+Signed fourth moments through N = 18, prime projections checked: 544
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
 
 [The deletion script](check_deletion.py) uses rational intervals for the exponential and logarithm, exact Fourier polynomial multiplication for a small prime sample and enumeration of balanced signed binary words. These finite checks do not estimate the off-diagonal sum as the interval grows.
+
+[The residual script](check_residual.py) checks the new margins with rational Taylor bounds, expands finite local products both directly and by divisors, counts signed orbit energies and verifies the prime projection inequality on small moduli. It compares the signed fourth moment with an independent convolution of shifted prime indicators. These checks do not establish the missing asymptotic upper bounds.
 
 ## 3. Synchronized layers
 
