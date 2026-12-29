@@ -1,6 +1,6 @@
 name = "dyadic_checks"
 version = "0.1.0"
-defaultTargets = ["DyadicChecks", "TranslationChecks", "ResidualChecks"]
+defaultTargets = ["DyadicChecks", "TranslationChecks", "ResidualChecks", "ArcChecks"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,6 @@ name = "TranslationChecks"
 
 [[lean_lib]]
 name = "ResidualChecks"
+
+[[lean_lib]]
+name = "ArcChecks"

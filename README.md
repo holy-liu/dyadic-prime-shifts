@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis. It includes 65 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis. It includes 75 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,12 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Where the negative tail can come from
+
+[The rational-arc calculation](RATIONAL_ARCS.md) evaluates the negative tail on a family of arcs for the actual prime sum. For example take all reduced fractions with $q\le X^{0.415}$ and radius $X^{-0.17}/q^2$. Their union carries at least $0.415-o(1)$ of the normalized prime spectral mass. Each unit of that mass contributes $0.0094060921\ldots$ to the original negative tail in the aggregate formula. The nonzero clipped coefficients from the union have squared norm $o(1)$ over the admissible shift sets.
+
+The argument uses classical Dirichlet zero-density theorems. It treats the overlapping arcs and includes denominators divisible by arbitrarily high powers of two. [The estimate still needed](RATIONAL_ARCS.md#1-result-and-remaining-estimate) is on the complement. The mass here overlaps the half-Gaussian contribution in the comparison method below.
 
 ## A test on four distinct powers
 
