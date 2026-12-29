@@ -119,8 +119,6 @@ $$
 $$
 
 For $k$ full blocks sum over all choices of one marked block $b$, with weights $\log b/\log v$ adding to one. The remaining blocks can be ordered in $(k-1)!$ ways. With those blocks fixed, the marked block is in an interval of log width $wY$ on the natural log scale. The sum of $(\log b)/b$ there is $O(wY+1)$ by $\sum_{p^j\le x}\log(p^j)\ll x$ and partial summation. Use $\log v\ge tY$ in the denominator. For each remaining block the sum of reciprocals is at most $\log(t/a)+O_{C_1}(1)$ by Mertens, including a bounded cost for higher powers. Multiply the product bound by $2^{-k}/(k-1)!$ and sum over $k\ge1$. The resulting exponential factor is $O_{C_1}(\sqrt{t/a})$, giving (6).
-$\sum_{b\parallel v,\ b\ {\rm a\ full\ prime\ power}}\log b/\log v=1$.
-Mark every possible block with this weight and use $\log v\ge tY$. In the fixed interval for the marked block the sum of $(\log b)/b$ is $O(wY+1)$, by $\sum_{p^j\le x}\log(p^j)\ll x$ and partial summation. This replaces $k(w+1/Y)/t$ by $(w+1/Y)/t$ and gives (6) directly.
 
 Now for two divisors counted by $M(n)$ write $n=ABCD$ where the divisors are $AB,AC$. Each block belongs to exactly one factor. Therefore
 

@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 140 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 156 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -46,9 +46,9 @@ This removes the possible exceptional shifts from the earlier comparison. It sti
 
 ## Keeping finitely many even layers
 
-[Truncation of the signed weight](EVEN_TAIL.md) keeps only composites with $2,4,\ldots,2\lfloor r/2\rfloor$ distinct prime factors. One can also require squarefreeness and every prime factor to be at least $X^{\exp(-r/12)}$. For either truncation the cross count, the negative tail and the clipped coefficients in Euclidean norm have upper-limit errors $O(e^{-r/2448})$ compared with the corresponding prime tests. There is no main term to subtract. The weights can have either sign, and the estimate gives no numerical guarantee for small $r$.
+[Absolute truncation at each shift](ABSOLUTE_PAIRS.md) keeps $V$ on the layers with $2,4,\ldots,2\lfloor r/2\rfloor$ distinct prime factors and sets it to zero elsewhere. One can also require squarefreeness and every prime factor to be at least $X^{\exp(-9r/25)}$. At each nonzero even shift in the power range above, the resulting self-correlation differs from the prime-pair count by at most $O(e^{-9r/2551})$ in upper limit after division by $B(h)$. Uniformity includes shifts that vary with $X$. The discarded products are bounded in absolute value.
 
-The proof controls [divisors near the square root](THIN_STRIPS.md) using even parity and [joint moments on rough integers](ROUGH_MOMENTS.md). It bounds the omitted part even with absolute values inside both averages. The sign of the retained correlation remains an open issue.
+The upper-limit error is also $O(e^{-9r/2551})$ for the cross count and negative tail. It is $O(e^{-9r/250})$ for the vector of clipped coefficients in Euclidean norm and the clipped energy. The proof uses [square estimates with a specified prime factor](PROFILE_SQUARES.md) and [tests at a second position](SHIFTED_TESTS.md). It strengthens [the earlier band-averaged result](EVEN_TAIL.md), which uses [nearby divisors](THIN_STRIPS.md) and [rough integer moments](ROUGH_MOMENTS.md). No numerical guarantee for small $r$ follows. The retained weights can have either sign.
 
 ## Nonnegative weights on finitely many layers
 
