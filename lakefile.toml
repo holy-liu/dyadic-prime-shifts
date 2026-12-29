@@ -1,6 +1,6 @@
 name = "dyadic_checks"
 version = "0.1.0"
-defaultTargets = ["DyadicChecks", "TranslationChecks", "ResidualChecks", "ArcChecks", "UnitaryChecks", "EvenChecks", "OccupancyChecks", "EvenTailChecks", "CriticalChecks", "AbsoluteChecks", "RankChecks", "FiberChecks", "CellChecks", "WindowChecks", "FarPhaseChecks", "BlockChecks", "MatrixChecks", "DriftChecks", "BaseChecks", "EscapeChecks"]
+defaultTargets = ["DyadicChecks", "TranslationChecks", "ResidualChecks", "ArcChecks", "UnitaryChecks", "EvenChecks", "OccupancyChecks", "EvenTailChecks", "CriticalChecks", "AbsoluteChecks", "RankChecks", "FiberChecks", "CellChecks", "WindowChecks", "FarPhaseChecks", "BlockChecks", "MatrixChecks", "DriftChecks", "BaseChecks", "EscapeChecks", "RegionChecks"]
 
 [[require]]
 name = "mathlib"
@@ -66,3 +66,6 @@ name = "BaseChecks"
 
 [[lean_lib]]
 name = "EscapeChecks"
+
+[[lean_lib]]
+name = "RegionChecks"

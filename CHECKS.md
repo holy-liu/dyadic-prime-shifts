@@ -28,6 +28,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 DriftChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 BaseChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 EscapeChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 RegionChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -78,7 +79,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [BaseChecks.lean](BaseChecks.lean) checks 19 finite implications including local survival factors, the class projection, the loss for a subset, the variance of the two orbit values and the numerical criterion.
 
-[EscapeChecks.lean](EscapeChecks.lean) checks 19 finite identities and inequalities for the class factors, projection, rescaled clip, elimination of the unknown mean and numerical criteria. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[EscapeChecks.lean](EscapeChecks.lean) checks 19 finite identities and inequalities for the class factors, projection, rescaled clip, elimination of the unknown mean and numerical criteria.
+
+[RegionChecks.lean](RegionChecks.lean) checks 26 finite identities and inequalities in the two cutoff ranges, the level multiplicity bound, the support calculation and the mixed mean square. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -104,6 +107,7 @@ python -B check_matrix.py
 python -B check_drift.py
 python -B check_base.py
 python -B check_escape.py
+python -B check_region.py
 ```
 
 Expected output includes
@@ -191,6 +195,11 @@ Oriented table tests 144
 Local means 1040
 Nonzero shift penalty > 3.6915359713
 Inverse coefficient > 1.0823496132 budgets > 0.3833018498 0.3974624179
+Fourth moment vertices 9 equality vertices 1
+Spectral vertices 13 equality vertices 2
+GCD tests 48020
+Reciprocity tests 9954
+Complete periods 7, length 27720
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -230,6 +239,8 @@ Inverse coefficient > 1.0823496132 budgets > 0.3833018498 0.3974624179
 [The starting class calculation](check_base.py) verifies the unit choices and the conditional second moment on small moduli. It obtains a strict variance contribution from modulus 31 using a positive integer table and verifies the [sifted criterion](SIFTED_BASE.md).
 
 [Exact translation and cutoff tests](check_escape.py) verify the orientation of the two tables, local averages, the completed square and interval bounds for the two [rescaled tests](RESCALED.md).
+
+[Rational vertex enumeration and period tests](check_region.py) check the exponent maxima independently, the common divisor estimate and the finite divisor-pair counts used in [the two-cutoff theorem](DIVISOR_REGION.md).
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 

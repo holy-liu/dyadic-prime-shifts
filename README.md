@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 344 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 370 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,12 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Two moving divisor cutoffs
+
+[The divisor calculation](DIVISOR_REGION.md) gives a power saving for two shifted Möbius divisor sums with cutoff exponents at most $7/12$ and total exponent strictly below $13/12$. It holds uniformly for $0<|h|\le X^{2/3}$. The [reciprocal estimate](RECIPROCAL.md) uses the average over levels in a spectral bound of Pascadi. It extends a calculation of Pouly for the shift 2.
+
+As applications, [the limiting distribution of the divisor coordinates](MOVING_DEFECT.md) agrees with the reference distribution off $[1/2,1]^2\cap\{x+y\ge13/12\}$, and [the logarithmic weights](TRUNCATED_LAW.md) have the joint Gaussian band moments up to every fixed cutoff exponent below $13/24$. With one actual prime, the change in the mixed count from raising the other cutoff from just below the square root to that range has limiting root mean square at most $0.135465$ on the original differences. This does not yet bound the error from replacing the other endpoint by a prime.
 
 ## How the nonzero shifts affect the upper bound
 
