@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 325 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 344 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,18 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## How the nonzero shifts affect the upper bound
+
+[The integer projections](ESCAPE.md) recover the entire nonzero clipped energy from output positions having a prime divisor below $X^\epsilon$ for any fixed $0<\epsilon<1$. The coefficient at zero comes from the complementary positions. [The oriented calculation](SHIFT_CLASSES.md) keeps the starting class and permits a rescaling that eliminates the unknown cross count separately in each class.
+
+A [sufficient test](RESCALED.md) now combines the four-power error $U_2$, the clipped second moment $H_X$ and a square sum $\mathcal A_X$ of translated prime-pair errors. An upper limit at most $0.3974624$ for
+
+$$
+              U_2+\tfrac{35}{18}(H_0-H_X)-3.69\mathcal A_X
+$$
+
+would yield the bound $0.0340367$ for the corrected negative tail and hence a positive lower limit for $P$. The three statistics use no prime-pair counts on the original cross block. The required upper limit is open.
 
 ## Conditioning on the starting point
 
