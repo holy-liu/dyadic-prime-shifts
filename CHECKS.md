@@ -13,6 +13,7 @@ lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 T
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 ResidualChecks.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 ArcChecks.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 UnitaryChecks.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072 EvenChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -33,7 +34,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [ArcChecks.lean](ArcChecks.lean) has 10 lemmas for the exponent margins, rounding on the periodic part of an orbit, the comparison of extra factors, the overlap count and scalar implications.
 
-[UnitaryChecks.lean](UnitaryChecks.lean) has 10 lemmas including the cancellation for odd numbers of blocks, the two-block value, the range of the remaining modulus and Euler factor identities. All five files report only axioms from the same list above. The analytic prime distribution arguments are written proofs.
+[UnitaryChecks.lean](UnitaryChecks.lean) has 10 lemmas including the cancellation for odd numbers of blocks, the two-block value, the range of the remaining modulus and Euler factor identities.
+
+[EvenChecks.lean](EvenChecks.lean) has 11 lemmas on local coefficients, the cost of the negative test, squared norms, bilinear exponents, reflection, the size of an exceptional set and the final margin. All six files report only axioms from the same list above. The analytic prime distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -44,6 +47,7 @@ python -B check_deletion.py
 python -B check_residual.py
 python -B check_arcs.py
 python -B check_unitary.py
+python -B check_even.py
 ```
 
 Expected output includes
@@ -67,6 +71,9 @@ Prime-power block identities through n = 60000
 Powerful modulus pairs: 7355
 Signed four-power weights through N = 22
 Signed conductor decompositions: 3919
+Two unitary tests by complete local periods: 52
+Signed residue norms for odd q through 159: 2960
+Pair reflection and signed square with integer heights through 16383
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -78,6 +85,8 @@ Signed conductor decompositions: 3919
 [The arc script](check_arcs.py) checks the thresholds with rational Taylor bounds and tests the Gauss sum factors on several real characters by exact traces. It enumerates residue fibers and compares squared discrepancies with the rounding bound for odd and even denominators. The checks do not evaluate any asymptotic zero-density theorem.
 
 [The unitary divisor script](check_unitary.py) uses exact coefficients of logarithms of primes to compare two divisor expansions. It also checks the modulus parametrization in both directions, the multiplicity of signed four-power shifts and the conductor expansion for finite prime progressions. It does not test the asymptotic size of the even-factor correlation.
+
+[The composite transfer script](check_even.py) compares the Ramanujan expansion with an independent enumeration of local periods and checks the signed orbit bound. It uses artificial additive integer heights in place of logarithms for the exact finite reflection and signed-square identities. The analytic error terms in the transfer are outside the scope of these tests.
 
 ## 3. Synchronized layers
 

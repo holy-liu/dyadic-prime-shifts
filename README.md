@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 85 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 96 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,14 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## A version supported on composites
+
+[Transfer of the clipped test](EVEN_SPECTRUM.md) gives an explicit signed sequence $V$ supported on odd composites with an even number of distinct prime factors. It preserves the normalized cross count, the negative tail $N_5$, and the full vector used in $E_X$, up to errors tending to zero. The vector estimate is uniform for shift sets selected after seeing the coefficients.
+
+The comparison also applies to individual displacements. For each fixed $\epsilon>0$ and $0<\delta<1$, at most $O_{\epsilon,\delta}(Y(1+\log Y)^{10})$ shifts throughout $0<|h|\le X^{1-\delta}$ have $|m_F(h)-m_V(h)|>\epsilon$, with $m_J(h)=(2/X)\sum_n J(n)J(n+h)$. Both counts at an ordinary shift may still differ substantially from the predicted local product.
+
+[Two norm estimates](UNITARY_NORMS.md) control the transfer error before and after averaging with opposite signs on the bands. Proving a sufficiently small negative tail for $V$ or a positive cross count for $V$ remains open.
 
 ## Divisors of the shifted primes
 
