@@ -25,6 +25,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 FarPhaseChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 BlockChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 MatrixChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 DriftChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -69,7 +70,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [BlockChecks.lean](BlockChecks.lean) checks 22 finite steps for the deletion theorem and upper bound, including the possible residual letters, moment polynomials, the pointwise clip, square completion and numerical implications.
 
-[MatrixChecks.lean](MatrixChecks.lean) checks 24 finite steps, including the binary carries for a triple of cross differences, projection inequalities, a quartic majorant and both numerical implications. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[MatrixChecks.lean](MatrixChecks.lean) checks 24 finite steps, including the binary carries for a triple of cross differences, projection inequalities, a quartic majorant and both numerical implications.
+
+[DriftChecks.lean](DriftChecks.lean) checks 11 finite identities and implications for the smooth correction, the variance, the lower bound and cyclic counting. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -92,6 +95,7 @@ python -B check_window.py
 python -B check_far_phase.py
 python -B check_block.py
 python -B check_matrix.py
+python -B check_drift.py
 ```
 
 Expected output includes
@@ -169,6 +173,8 @@ Mean square > 2.0665040307 Rayleigh bound > 3.8241059125
 Failure forces U2 > 11.2261352139 U4 > 302.7978318504
 Cost < 0.0233340832 permitted margin > 25.369
 Cost < 0.0225371391 permitted margin > 24.820
+Odd squarefree denominators 830 orbit sum > 1.0030886610
+Density variance > 0.0390939721 drift > 0.0784294403
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -202,6 +208,8 @@ Cost < 0.0225371391 permitted margin > 24.820
 [The full block check](check_block.py) enumerates marked pairs, triple cancellations and separated four-power frequencies. It checks the exponential moment polynomials and uses rational bounds for all constants in [the upper estimate](BLOCK_UPPER.md).
 
 [The matrix check](check_matrix.py) verifies the neighbor formula on small blocks, bounds the limiting mean square of the local factor with positive integer tables, and certifies the constants in [the sparse test](SPARSE_TAIL.md).
+
+[The density check](check_drift.py) evaluates reduced orbit moments by cyclic convolution of integer digits and exact divisor subtraction. It includes direct enumeration at small denominators and certifies the positive coefficient of the [fourth moment drift](DENSITY_DRIFT.md).
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 

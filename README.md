@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 295 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 306 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,10 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Correcting the fourth moment for the changing density
+
+[The density calculation](DENSITY_DRIFT.md) shows that squaring the interval mean gives a spurious term of size at least $0.07842944\log X$ in the fourth statistic. This rules out the proposed upper bounds in the first version of the eight-power test with that normalization. [The corrected test](SPARSE_TAIL.md) subtracts the interval mean of the **squared** smooth density. The change in the second statistic and the matrix bounds is $o(1)$.
 
 ## Testing all weighted subsets of shifts
 

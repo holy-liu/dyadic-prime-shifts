@@ -2,13 +2,15 @@
 
 Here the test for the negative tail uses a polynomial of degree four. Its Fourier support is small. Apart from the separately credited energy $E_X$, the only input about primes is a linear statistic of prime-pair counts at sums of at most eight signed powers of two. In particular the sufficient inequality for $E_X=0$ requires no clipped coefficients. The bound for the linear statistic remains open.
 
+**Correction.** The first version used $\lambda_X^2$ in the subtraction. [The density drift](DENSITY_DRIFT.md) proves that this would force the old fourth statistic to grow at least linearly in $\log X$, making its proposed upper estimates impossible. This version uses the mean of the squared smooth density.
+
 ## 1. Two different targets
 
-Use [the subtraction of the local product](LOW_ARCS.md#1-separating-two-ranges). Write $R_*(h)=m(h)-\lambda_X^2B(h)$ outside $\mathcal D\cup\{0\}$ and put $R_*=0$ on that set. For independent uniform $h_i\in\mathcal D$ let
+Use [the density correction](DENSITY_DRIFT.md#1-the-two-predictions), $\Lambda_X=\int_1^2(Y/(Y+\log v))^2dv$. Write $R_*(h)=m(h)-\Lambda_X B(h)$ outside $\mathcal D\cup\{0\}$ and put $R_*=0$ on that set. For independent uniform $h_i\in\mathcal D$ let
 $$
          U_{2k}=2Y^{2k-1}\mathbb E R_*(h_1+\cdots+h_{2k}).
 $$
-Thus $U_2=\mathcal T_X$ in [the four-power estimate](SHIFT_MATRIX.md#1-a-matrix-computed-from-the-retained-data). Write $E^\circ_X$ for [the nonzero-shift energy computed after deletion](BLOCK_UPPER.md#1-the-test). The following bounds apply to the actual primes.
+Thus $U_2=\mathcal T_X+o(1)$ in [the four-power estimate](SHIFT_MATRIX.md#1-a-matrix-computed-from-the-retained-data). Write $E^\circ_X$ for [the nonzero-shift energy computed after deletion](BLOCK_UPPER.md#1-the-test). The following bounds apply to the actual primes.
 
 * On any sequence with $P\to0$,
 $$
@@ -34,20 +36,20 @@ The bounds are alternatives. They require upper control of true prime-pair error
 
 ## 2. Even moments without the cross counts
 
-Let $b=2\log 2$, $\rho_0=0.4976203$ and use the positive residual measure $\nu$ of [Low arcs](LOW_ARCS.md) on an extracted subsequence. For every fixed $k\ge1$,
+Let $b=2\log 2$, $\rho_0=0.4976203$ and use the positive residual measure $\nu=\nu_w$ of [the variable-coefficient calculation](DENSITY_DRIFT.md#2-the-residual-with-a-variable-coefficient) on an extracted subsequence. For every fixed $k\ge1$,
 $$
      \int t^{2k}\,d\nu=\rho_0(2k)!\,b^{2k}+U_{2k}+o(1).              \tag{5}
 $$
-The error is absolute even if the moment grows. Indeed $t=(Y/|\mathcal D|)\sum_{\mathcal D}e(h\xi)$. The constant coefficient of $t^{2k}$ tends to $(2k)!\,b^{2k}$ by [the Haar moment calculation](DELETION.md#3-counting-signed-powers). At nonzero frequencies the error in (1) of [Low arcs](LOW_ARCS.md) beats any fixed power of $Y$ and the absolute sum of coefficients is $Y^{2k}$. All shifts lie within $2k\sqrt X$.
+The error is absolute even if the moment grows. Indeed $t=(Y/|\mathcal D|)\sum_{\mathcal D}e(h\xi)$. The constant coefficient of $t^{2k}$ tends to $(2k)!\,b^{2k}$ by [the Haar moment calculation](DELETION.md#3-counting-signed-powers). At nonzero frequencies the error in (3) of [the density calculation](DENSITY_DRIFT.md#2-the-residual-with-a-variable-coefficient) beats any fixed power of $Y$ and the absolute sum of coefficients is $Y^{2k}$. All shifts lie within $2k\sqrt X$.
 
-It remains to remove $\mathcal D$ itself. In $t^{2k}$ there are $4k$ signed powers with $2k$ slots in each band and $2k$ of each sign. Apply [the group count with two forced powers](FULL_BLOCK.md#2-two-forced-powers) with $2k-1$ in place of the odd degree there. Equivalently, each free zero group costs two or more letters. With $2k-1$ zero groups and two remaining letters, the two have opposite signs and lie in the same band. If there is only one remaining letter the target is a signed power, which in $\mathcal D$ forces $\pm2^K$. The coefficients at these two targets are $O_k(Y^{-1})$, and at every other target in $\mathcal D$ they are $O_k(Y^{-2})$. Hence the total discarded contribution is $O_k((1+\log Y)/Y)$ by the sieve bound for $2R(h)/Y$. This proves (5).
+It remains to remove $\mathcal D$ itself. In $t^{2k}$ there are $4k$ signed powers with $2k$ slots in each band and $2k$ of each sign. Apply [the group count with two forced powers](FULL_BLOCK.md#2-two-forced-powers) with $2k-1$ in place of the odd degree there. Equivalently, each free zero group costs two or more letters. With $2k-1$ zero groups and two remaining letters, the two have opposite signs and lie in the same band. If there is only one remaining letter the target is a signed power, which in $\mathcal D$ forces $\pm2^K$. The coefficients at these two targets are $O_k(Y^{-1})$, and at every other target in $\mathcal D$ they are $O_k(Y^{-2})$. Hence the total discarded contribution is $O_k((1+\log Y)/Y)$ by the sieve bound for $2R_w(h)/Y$. This proves (5).
 
 Cauchy–Schwarz or Hölder gives
 $$
    \int t^4\,d\nu\ \ge\
     \frac{(\int t\,d\nu)^4}{\nu(\mathbb T)^3}.
 $$
-By [the residual first moment](LOW_ARCS.md#3-a-positive-measure-for-the-negative-tail), $P\to0$ forces the numerator to be $(2\beta_X)^4+o(1)$. Using $\liminf\beta_X\ge\beta_W>1.278488746030$, the lower bound for $U_4$ is
+By [the residual first moment](DENSITY_DRIFT.md#2-the-residual-with-a-variable-coefficient), $P\to0$ forces the numerator to be $(2\beta_X)^4+o(1)$. Using $\liminf\beta_X\ge\beta_W>1.278488746030$, the lower bound for $U_4$ is
 $$
        16\beta_W^4/\rho_0^3-24 b^4\rho_0>302.7978 .
 $$
@@ -62,7 +64,7 @@ $$
                  \tfrac12 K_r(x-5)_+&\le(x^2-d)^2.
  \end{aligned}                                                       \tag{6}
 $$
-Use $x=-t$, integrate under $\nu$, and use (5) and [the decomposition of the negative tail](LOW_ARCS.md#3-a-positive-measure-for-the-negative-tail). With $\theta_0=1-\rho_0$, $n_0=b\exp(-5/b)/4$, $\kappa=0.400274$ this gives
+Use $x=-t$, integrate under $\nu$, and use (5) and [the decomposition of the negative tail](DENSITY_DRIFT.md#2-the-residual-with-a-variable-coefficient). With $\theta_0=1-\rho_0$, $n_0=b\exp(-5/b)/4$, $\kappa=0.400274$ this gives
 $$
  \begin{aligned}
  N_5^*-\kappa E_X
