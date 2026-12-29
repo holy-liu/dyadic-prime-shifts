@@ -26,6 +26,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 BlockChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 MatrixChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 DriftChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 BaseChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -72,7 +73,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [MatrixChecks.lean](MatrixChecks.lean) checks 24 finite steps, including the binary carries for a triple of cross differences, projection inequalities, a quartic majorant and both numerical implications.
 
-[DriftChecks.lean](DriftChecks.lean) checks 11 finite identities and implications for the smooth correction, the variance, the lower bound and cyclic counting. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[DriftChecks.lean](DriftChecks.lean) checks 11 finite identities and implications for the smooth correction, the variance, the lower bound and cyclic counting.
+
+[BaseChecks.lean](BaseChecks.lean) checks 19 finite implications including local survival factors, the class projection, the loss for a subset, the variance of the two orbit values and the numerical criterion. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -96,6 +99,7 @@ python -B check_far_phase.py
 python -B check_block.py
 python -B check_matrix.py
 python -B check_drift.py
+python -B check_base.py
 ```
 
 Expected output includes
@@ -175,6 +179,10 @@ Cost < 0.0233340832 permitted margin > 25.369
 Cost < 0.0225371391 permitted margin > 24.820
 Odd squarefree denominators 830 orbit sum > 1.0030886610
 Density variance > 0.0390939721 drift > 0.0784294403
+Modulus 31, orbit sizes [5, 5, 5, 5]
+Conditional unit classes checked 496
+Nonzero exponent classes > 1.2437344452 variance > 0.0005872779
+Sifted threshold > 13.0809660131 at P = 0.00385 > 13.0000534377
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -210,6 +218,8 @@ Density variance > 0.0390939721 drift > 0.0784294403
 [The matrix check](check_matrix.py) verifies the neighbor formula on small blocks, bounds the limiting mean square of the local factor with positive integer tables, and certifies the constants in [the sparse test](SPARSE_TAIL.md).
 
 [The density check](check_drift.py) evaluates reduced orbit moments by cyclic convolution of integer digits and exact divisor subtraction. It includes direct enumeration at small denominators and certifies the positive coefficient of the [fourth moment drift](DENSITY_DRIFT.md).
+
+[The starting class calculation](check_base.py) verifies the unit choices and the conditional second moment on small moduli. It obtains a strict variance contribution from modulus 31 using a positive integer table and verifies the [sifted criterion](SIFTED_BASE.md).
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 

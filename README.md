@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 306 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 325 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,12 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Conditioning on the starting point
+
+[The class test](BASE_CLASSES.md) uses prime pairs at displacements $h-k$ with $h,k$ in the cross block, after erasing all prescribed displacements and zero. A failure of the split would force a positive average error of order at least $(W/\varphi(W))/\log X$ in almost every unit class modulo the primorial $W$. The result holds simultaneously for all sufficiently large subsets of [the available displacements](AVAILABLE.md), first taking $X$ large for fixed $W$ and then increasing $W$.
+
+The [aggregate test](SIFTED_BASE.md) requires the starting point of the two displacements to be prime to $W$. Its lower limit under failure exceeds $13.08096$, including a strict contribution from variation modulo 31. An upper limit at most 13 along arbitrarily large fixed primorials would imply $\liminf P>0.00385$. That upper estimate remains open.
 
 ## Correcting the fourth moment for the changing density
 
