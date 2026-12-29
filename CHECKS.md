@@ -1,6 +1,6 @@
 # Reproducing the checks
 
-Run the commands from the repository root. The window check needs NumPy. The other Python scripts use the standard library. Use Python 3.10 or newer with assertions enabled. The layer check also needs Clang or GCC with C11 and signed `__int128` support. It compiles and runs a temporary executable locally.
+Run the commands from the repository root. The window and far phase checks need NumPy. The other Python scripts use the standard library. Use Python 3.10 or newer with assertions enabled. The layer check also needs Clang or GCC with C11 and signed `__int128` support. It compiles and runs a temporary executable locally.
 
 ## 1. Lean
 
@@ -22,6 +22,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 FiberChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 CellChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 WindowChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 FarPhaseChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -60,7 +61,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [CellChecks.lean](CellChecks.lean) checks 17 finite lemmas including the lcm grouping equivalence, the projection identity in a finite probability space, the nonnegative diagonal, the conditional maximum and the product constraint.
 
-[WindowChecks.lean](WindowChecks.lean) checks 23 finite results, including the two-group allocation for an arbitrary list of cells, deletion of factors, the sizes used in the convolution and completion estimates, the two projection bounds and the nonlinear energy term. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[WindowChecks.lean](WindowChecks.lean) checks 23 finite results, including the two-group allocation for an arbitrary list of cells, deletion of factors, the sizes used in the convolution and completion estimates, the two projection bounds and the nonlinear energy term.
+
+[FarPhaseChecks.lean](FarPhaseChecks.lean) checks 17 finite steps for the far phase estimate. They include equality of sums of two powers, the sign of the common-period product, the cone inequalities and the exponents in the bilinear and density estimates. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -80,6 +83,7 @@ python -B check_rank.py
 python -B check_fibers.py
 python -B check_cells.py
 python -B check_window.py
+python -B check_far_phase.py
 ```
 
 Expected output includes
@@ -145,6 +149,9 @@ Singleton < 0.000141022354 clipping < 0.000152942340
 Central mass > 0.002644333897 share > 0.502379779162
 Full mass > 0.001658569718 share > 0.501408863011
 Joint lower > 0.039163425759 deletion cost < 0.033314843757
+Directions 3185 plus 1314 near the real axes
+Word boxes 18836 at 0.35435
+Record vertices 11 cones 90 normalized diagonal > 0.0007
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -172,6 +179,8 @@ Joint lower > 0.039163425759 deletion cost < 0.033314843757
 [The center script](check_cells.py) verifies the periodic estimate in [the cell calculation](CELL_PERIOD.md). It uses nonnegative integer coefficients rounded down, with independent direct enumeration on a smaller period. It imports the order and prime helpers from the clipping check, the logarithm interval from the critical check and formatting and rounding helpers from the rank check.
 
 [The window calculation](check_window.py) uses NumPy for the fixed-width integer tables. It checks the two capacity profiles, enumerates small subsets to check the transfers and bounds both corrections with common outward rounding. It uses exact fractions for the final bounds in [the tail calculation](WINDOW_TAIL.md).
+
+[The binary pressure check](check_far_phase.py) uses NumPy to generate and verify integer bounds on the transfer operator. The one-sided word counts, two-record calculation and their relation to [the far phase estimate](FAR_PHASE.md) are explained in [Binary Pressure](BINARY_PRESSURE.md). The counts of boxes may depend on which valid directions the floating proposals select.
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 

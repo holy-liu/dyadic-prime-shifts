@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 232 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 249 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,16 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## The original shorter tail
+
+[The far negative phases](FAR_PHASE.md) have mass $\mu_F\{-u\ge0.35435\}\ll(\log X)^{-3/2}$. The proof combines [a local mean square estimate for primes](SHORT_SPECTRUM.md), [binary word counts](BINARY_PRESSURE.md) and [estimates near rational frequencies](RATIONAL_TAIL.md). The resulting inequality for the original tail is
+
+$$
+ \liminf_X(P+N_5-0.401912 E_X-0.064922 E_X^2)>0.0391634 .
+$$
+
+Here $N_5$ only integrates over $5/\log X<-u<0.38605$. Its upper endpoint can also be reduced to $0.35435$ in this inequality. It remains to bound the negative contribution near the center from above.
 
 ## A larger comparison at the central scale
 

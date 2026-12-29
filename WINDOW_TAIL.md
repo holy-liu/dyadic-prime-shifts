@@ -24,7 +24,7 @@ The signed sum $R_{5,X}$ in §3 uses no prime-pair counts at zero or at differen
 * If $\limsup_X(R_{5,X}-k_1 E_X-0.064922 E_X^2)\le0.0058485$ for one admissible choice, subtract the two bounds in (1) to get $\liminf_X P>0$.
 * If $\limsup_X(R_{5,X}-k_0 E_X)\le0.0007218$, then $\limsup_X(N_5^*-k_0 E_X)<0.0340367$ and $\liminf_X P>0.0051267$, since $k_1>k_0$. This also gives the same upper bound for $N_5-k_0E_X$ since $N_5\le N_5^*$.
 
-The second implication does not need the estimate I3 on the far end of the negative spectrum. Inferring the lower bound in (1) for the **shorter** tail $N_5$ in place of $N_5^*$ would require a further argument.
+The second implication does not need the estimate I3 on the far end of the negative spectrum. Inferring the lower bound in (1) for the **shorter** tail $N_5$ in place of $N_5^*$ follows from the separate [far negative phase estimate](FAR_PHASE.md).
 
 ## 2. Keeping the square in the variance bound
 

@@ -87,7 +87,7 @@ In the expansion the mean of a product of divisibility indicators is the recipro
 
 ### I3. Independent upper cutoff
 
-The required estimate is $\mu_F\{-u\ge0.38605\}=o(1)$. The sharper target from the window analysis is $0.29670$ in place of $0.38605$. The sharper argument uses input D below. The main inequality does not need that sharpening.
+The required estimate is $\mu_F\{-u\ge0.38605\}=o(1)$. [Far Phase](FAR_PHASE.md) proves this estimate with the cutoff $0.35435$ and decay $O(Y^{-3/2})$, independently of D. A separate sharper target from the window analysis is $0.29670$ in place of $0.38605$. The sharper argument uses input D below. The main inequality does not need that sharpening.
 
 The idea is to split the two bands into separate binary windows. For a block of $k$ consecutive exponents starting at $i$, take $H=2^k$ and $A_0=2^i$. A window of length $1/H$ in $A_0\xi$ has $A_0$ inverse images. After rational approximation with denominator $q\le\sqrt H$, expand the additive phases in characters modulo $A_0q$. The rows split into two orthonormal sets by the two halves of their indices. Two applications of Bessel's inequality let the error estimate count all lifts together. The proposed normalized bound after main-term subtraction is $X^{o(1)}H^{-1/2}$ per window when $A_0H\le2\sqrt X$. A pressure estimate and a separate bound for the rational main terms are needed to turn this into the stated cutoff. No independent verification of those steps is included here.
 
