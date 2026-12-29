@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 192 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 209 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,12 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Lower bounds within the bands
+
+[The second moment in each center class](CENTER_CELLS.md) gives a lower limit above $0.9331099$ for the normalized pair mean over distinct indices from the full interval, and above $0.60961489$ within **each** of the two bands. The proof takes the larger of a variance estimate and the elementary integer bound in each odd residue class before averaging. [The finite calculation](CELL_PERIOD.md) uses the exponent period 360 for the individual classes and a positive sum over multiplicative orders for the remaining primes.
+
+If the average $P$ across the bands tends to zero, the average of the two within-band means must have lower limit above $1.8662198$. The [joint constraint](CENTER_CELLS.md#1-consequences-for-prime-pairs) also bounds their product after subtracting a constant from each. It does not exclude this possibility.
 
 ## Testing each multiplier separately
 
@@ -102,7 +108,7 @@ The argument uses classical Dirichlet zero-density theorems. It treats the overl
 
 [The signed fourth moment](FOURTH.md) is a test on only $O(Y^4)$ displacements. They have the form $2^i+2^j-2^k-2^l$ with all four indices distinct. We omit zero and all differences of two powers in the exponent range. Each index contributes a sign according to its side of the split.
 
-If $P$ tends to zero along any sequence, the signed average of the prime-pair errors, with the normalization in [§1](FOURTH.md#1-a-sufficient-estimate), has lower limit greater than $0.42618185$ on that sequence. An upper limit of $0.426$ would settle the fixed split. **The upper estimate is open.**
+If $P$ tends to zero along any sequence, [the conditional calculation](CENTER_CELLS.md#4-four-distinct-exponents) shows that the signed average of the prime-pair errors, with the normalization in [§1](FOURTH.md#1-a-sufficient-estimate), has lower limit greater than $0.432085$ on that sequence. An upper limit of $0.432$ would give $\liminf P>0.00001746$. **The upper estimate is open.**
 
 [Cancellation of the complete local product](LOCAL_PRODUCT.md) shows that replacing the errors by the prime-pair counts themselves changes the normalized statistic by $o(1)$. This uses a finite-field additive energy bound and a separate estimate for composite moduli.
 

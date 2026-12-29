@@ -20,6 +20,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 AbsoluteChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 RankChecks.lean
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 FiberChecks.lean
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 CellChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -54,7 +55,9 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [RankChecks.lean](RankChecks.lean) checks 17 finite lemmas on the scalar integral kernels, the geometric ratio, weighted centering, the two-group inequality, the extra coefficient in the lower estimate and the clipped-vector errors.
 
-[FiberChecks.lean](FiberChecks.lean) checks 19 finite lemmas on the weighted row bound, the energy remainder, a weighted mean square, the sign constraint, the eight-factor formula and constants. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
+[FiberChecks.lean](FiberChecks.lean) checks 19 finite lemmas on the weighted row bound, the energy remainder, a weighted mean square, the sign constraint, the eight-factor formula and constants.
+
+[CellChecks.lean](CellChecks.lean) checks 17 finite lemmas including the lcm grouping equivalence, the projection identity in a finite probability space, the nonnegative diagonal, the conditional maximum and the product constraint. All files report only axioms from the same list above. The analytic distribution arguments are written proofs.
 
 ## 2. Independent clipping and shifted examples
 
@@ -72,6 +75,7 @@ python -B check_critical.py
 python -B check_absolute.py
 python -B check_rank.py
 python -B check_fibers.py
+python -B check_cells.py
 ```
 
 Expected output includes
@@ -123,6 +127,15 @@ Cross square threshold > 11.155633375023
 Eight-block identities 1225 including triple crossings 700
 Simultaneous energy identities 81
 Cross-band deletion checks through length 40
+Exhaustive checks at period 24 on 23205 odd classes
+Full interval masks 65442 with positive correction 65441
+Periodic part > 1.278488746030 correction > 0.001194748848
+Mass > 0.015136685862 slope gain > 0.005245975564
+Total > 1.279683494878 pair mean > 0.933109904599
+Signed fourth moment > 0.432085294706
+P at 0.432 > 0.000017461742
+Single band masks 8878 with positive correction 1233
+Single band total > 1.302762072769 pair mean > 0.609614892209
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -146,6 +159,8 @@ Cross-band deletion checks through length 40
 [The rank script](check_rank.py) encloses the mass of each even rank through 20, the omitted square mass and the two vector error constants. The output sample includes three rows of the table. The script uses integers and rational intervals for the reciprocal sums, the tail integrals, the Machin formula for $\pi$, the logarithms and the square roots. It imports the logarithm bounds from the critical interval script. The asymptotic identifications of the constants are separate written arguments.
 
 [The fiber script](check_fibers.py) verifies the lower sum for the eight-factor integral by rational arithmetic, including its normalization and the resulting threshold. It imports bounds from the critical interval and rank scripts. It also checks the eight-block identity on integer samples, the energy decomposition on finite arrays and the shift counts through length 40.
+
+[The center script](check_cells.py) verifies the periodic estimate in [the cell calculation](CELL_PERIOD.md). It uses nonnegative integer coefficients rounded down, with independent direct enumeration on a smaller period. It imports the order and prime helpers from the clipping check, the logarithm interval from the critical check and formatting and rounding helpers from the rank check.
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 

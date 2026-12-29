@@ -2,6 +2,8 @@
 
 This criterion for the fixed split involves only $O((\log X)^4)$ displacements and no prime counts at differences of two powers. The local products for the allowed displacements make a total signed contribution tending to zero. The remaining upper bound concerns actual prime-pair errors.
 
+[The residue-class refinement](CENTER_CELLS.md#4-four-distinct-exponents) improves the threshold below to $0.432085$ by changing the estimate for the first moment of the unsigned band sum. We keep the original argument here to show the effect of that change.
+
 ## 1. A sufficient estimate
 
 Use [the prime-pair normalization](README.md#the-question) and $m(h)=Y^2/(2X)$ times the number of pairs in $I$ at difference $h$. Set $N=2K$, let $\sigma_i=1$ for $1\le i\le K$ and $\sigma_i=-1$ for $K<i\le N$, and put
