@@ -30,6 +30,12 @@ $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
 
+## Marked divisors and the remaining upper bound
+
+The [latest working draft](MARKED_MARGINS.md) studies a comparison weight built from one or two specified prime factors. The [finite grid calculation](MARKED_CELLS.md) gives a comparison mass above $0.565329$. The [reproduction script](check_marked.py) checks the arithmetic. The passage to prime correlations uses the [spectral estimate](LCM_LEVEL.md), [divisor split](MARKED_SHIFT.md), [diagonal calculation](MARKED_GRAM.md) and [restriction argument](MARKED_RESTRICTION.md). These analytic steps need independent review.
+
+The missing estimate is $\limsup_X(N_5-0.400274 E_X)\le 0.0340367$. Together with the proposed comparison it would imply $\liminf_X P>0.1630920826$. The fixed split remains open.
+
 ## A formula using two signed composite weights
 
 [The new transfer](ODD_CROSS.md) recovers the fixed-split statistic $P$ and the clipped quantities from two different weights on **odd squarefree composites with an odd number of prime factors**, at least three. Fix any $1/2<\theta<6/11$. Every prime factor of a retained integer $n$ is smaller than $n^\theta$. The [coefficients](ODD_FACTORS.md) on three prime factors are nonnegative. On five factors they can be negative.

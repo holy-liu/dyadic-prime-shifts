@@ -136,6 +136,7 @@ python -B check_restriction.py
 python -B check_moment_floors.py
 python -B check_odd_factors.py
 python -B check_sign_cost.py
+python -B check_marked.py
 ```
 
 Expected output includes
@@ -261,6 +262,11 @@ Signed subset checks 29580 factor merges 22640
 Balanced odd coefficients 2 -6 20 -70
 Five-factor row identity and merging costs checked
 0.00626596849 < five-factor cost < 0.00626596890
+Reduced phases 6400 direct projections 160
+Cell numerator 144291273797 comparison mass > 0.565329
+Lower margin > 0.1971287826 and upper offset < 0.0302903708
+Conditional P > 0.1630920826
+Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 ```
 
 [The clipping script](check_clipping.py) checks small periodic orbits by enumeration. For the larger product it groups contributions by least common multiple, truncates nonnegative terms and rounds down with integers. It uses rational comparisons for the final constants. [The shift script](check_shifts.py) exercises finite examples, including floating-point tests. These examples do not test a limit over primes or the compactness argument.
@@ -316,6 +322,8 @@ Five-factor row identity and merging costs checked
 [Odd factor checks](check_odd_factors.py) test reflection, overlap, the signed subset sum on partitions, the balanced coefficients and the three-block grouping. The example polynomial density tests finite identities only.
 
 [Sign cost checks](check_sign_cost.py) verify the grouping identity and enclose the five-factor integral using exact rational simplex moments and a geometric remainder.
+
+[Marked cell checks](check_marked.py) compare prefix sums with direct rational sums on 160 small grids, check the reduced phases and reproduce the large grid and numerical bounds. The numerical implications assume the analytic estimates in the [working draft](MARKED_MARGINS.md). This addition has no Lean checks.
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 
