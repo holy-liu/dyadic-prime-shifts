@@ -1,10 +1,10 @@
 # Prime pairs at differences of powers of two
 
-**English research note · 30 December 2026 · holy-liu**
+**English research note · 31 December 2026 · holy-liu**
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 531 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 536 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -30,9 +30,15 @@ $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
 
+## What if the entire mixed count comes from semiprimes?
+
+The [factor rectangle argument](FACTOR_RECTANGLES.md) gives a new necessary condition in this investigation. Suppose the fixed split fails along a sequence. There must then be two growing lists of primes $p_a,q_b$ and a growing list of exponent pairs $(i_s,j_s)$ across the split such that **every** $p_aq_b+2^{i_s}-2^{j_s}$ is prime. Each center $p_aq_b+2^{i_s}$ has no prime hit in the band of $i_s$. The lists can have length of order $\sqrt{\log X/\log\log X}$, with any fixed multiplicity of witnesses at each center. The same exponent pairs work for the whole product table.
+
+The [shifted sieve](MARKED_SIEVE.md) allows exclusions on both prime factors, separately for each exponent pair. The [parity construction](MARKED_PARITY.md) shows why even extremely accurate separate divisor averages do not suffice to isolate the prime contribution. Whether the common tables can be ruled out for actual primes remains open. The [five finite Lean checks](RectangleChecks.lean) and [rational script](check_rectangles.py) cover parts of the argument. The full proof is a working draft.
+
 ## Marked divisors and the remaining upper bound
 
-The [latest working draft](MARKED_MARGINS.md) studies a comparison weight built from one or two specified prime factors. The [finite grid calculation](MARKED_CELLS.md) gives a comparison mass above $0.565329$. The [reproduction script](check_marked.py) checks the arithmetic. The passage to prime correlations uses the [spectral estimate](LCM_LEVEL.md), [divisor split](MARKED_SHIFT.md), [diagonal calculation](MARKED_GRAM.md) and [restriction argument](MARKED_RESTRICTION.md). These analytic steps need independent review.
+The [spectral comparison draft](MARKED_MARGINS.md) studies a comparison weight built from one or two specified prime factors. The [finite grid calculation](MARKED_CELLS.md) gives a comparison mass above $0.565329$. The [reproduction script](check_marked.py) checks the arithmetic. The passage to prime correlations uses the [spectral estimate](LCM_LEVEL.md), [divisor split](MARKED_SHIFT.md), [diagonal calculation](MARKED_GRAM.md) and [restriction argument](MARKED_RESTRICTION.md). These analytic steps need independent review.
 
 The missing estimate is $\limsup_X(N_5-0.400274 E_X)\le 0.0340367$. Together with the proposed comparison it would imply $\liminf_X P>0.1630920826$. The fixed split remains open.
 
