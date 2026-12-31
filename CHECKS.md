@@ -44,6 +44,7 @@ lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tst
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 JointChannelChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 CornerChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 FixedCornerChecks.lean
+lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 PrimeGridChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -128,6 +129,8 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [FixedCornerChecks.lean](FixedCornerChecks.lean) checks twenty more finite results, including the three integer degree inequalities, the price of an overlap, and scalar steps in the [equality argument](CORNER_STABILITY.md).
 
+[PrimeGridChecks.lean](PrimeGridChecks.lean) checks twenty-one finite implications, including the loss from the extra factor in switching, the two center identities, the square estimate, and the scalar packing bounds.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
@@ -169,6 +172,7 @@ python -B check_even_determinant.py
 python -B check_joint_channels.py
 python -B check_corners.py
 python -B check_fixed_corners.py
+python -B check_prime_grids.py
 ```
 
 Expected output includes
@@ -372,6 +376,8 @@ Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 [The corner script](check_corners.py) checks 5460 separated signed digit strings and 5832 finite instances of the weighted inequality. At $X=65536$ and $W=6$ it enumerates 5709 prime roots, 1999 spaced triples, and 773 triples for which the two origins and the remaining corner are composite. It recomputes the count from all eligible integers, checks stationarity, and checks both subtracted counts. The finite identities allow any positive scale and the script takes $12/11$. This experiment tests the identities only.
 
 [The fixed-modulus calculation](check_fixed_corners.py) checks all four rows of the [table](FIXED_CORNERS.md#1-results). It uses exact rational comparisons and integer upper rounding for the order sums. Its last column bounds only the local factors.
+
+[The grid calculation](check_prime_grids.py) reuses the outward logarithms and integral sums from [the rectangle calculation](check_rectangles.py). It verifies a sieve margin greater than 0.179, tests the classification of orders at five choices of the parameter, counts finite blocks, and verifies both [sample product tables](GRID_TABLES.md#4-two-finite-examples).
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 

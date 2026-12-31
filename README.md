@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 630 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 651 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,12 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Many prime rows and columns at one origin
+
+Write $h_{ij}=2^j-2^i$ for $i\in A,j\in B$. Fix a sign and form the array $y\pm h_{ij}$. For $\gg X/\log X$ origins with two or three prime factors we can select $\gg\log X$ disjoint square blocks of any prescribed fixed size. In each block a full row and a full column are prime. All other entries within and between the selected blocks can be required to have a small prime factor. The [grid theorem](PRIME_GRIDS.md) uses a [sieve with a marked factor](MARKED_ORIGIN.md) and [two simultaneous congruences](GRID_ORDERS.md).
+
+For $d=2$ or $3$ one can even vary all $d$ factors independently. There are [product tables](GRID_TABLES.md) with $\gg(Y/\log Y)^{1/d}$ primes per coordinate and that many common blocks, with all prescribed prime outputs distinct. We choose the sign in advance. The proof needs a small prime factor at the origin and leaves open what happens at a prime origin.
 
 ## Three prime corners and a shared vertex
 
