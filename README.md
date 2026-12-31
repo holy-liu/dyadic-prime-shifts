@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 703 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 728 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,14 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## A prime with partners on both sides
+
+Using the minimum of two counts **at each prime**, we prove a [two-sided estimate](PRIME_PATHS.md). For $D=2^j-2^i$, choose a sum of two independent copies with probability $0.29$ or three copies with probability $0.71$. At a prime $p$, take the smaller of the probabilities that subtracting or adding this random sum gives another prime in $I$. Let $H_X$ be the sum of these minima times $Y^2/(2X)$. Then
+$$
+                  \liminf_X(H_X+0.275P)\ge0.111250472 .
+$$
+At every sufficiently large scale with $P\le0.4$, at least a constant times $X/Y$ primes each have $\gg Y$ smaller and $\gg Y$ larger prime partners with mutually spaced exponents. For any pair of these choices, [all additional signed positions](PATH_SELECTION.md) can simultaneously be required to have a small prime divisor. This leaves open the case of a single $D$.
 
 ## Opposite exponent gaps in any fixed progression
 

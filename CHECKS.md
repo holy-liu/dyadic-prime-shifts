@@ -47,6 +47,7 @@ lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tst
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 PrimeGridChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 BidirectionalChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 PeriodicCenterChecks.lean
+lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 PrimePathChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -137,6 +138,8 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [PeriodicCenterChecks.lean](PeriodicCenterChecks.lean) contains twenty-eight results. In particular, the Hermitian operator inequality is proved for an arbitrary complex inner product space. The arithmetic checks cover the weighted two-record estimate, the three supports, the marked cost and the final positive margin.
 
+[PrimePathChecks.lean](PrimePathChecks.lean) has twenty-five results on the minimum, imaginary parts, real and complex matrix tests, Bernstein coefficients and subdivision, the numerical margin and partner selection.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
@@ -181,6 +184,7 @@ python -B check_fixed_corners.py
 python -B check_prime_grids.py
 python -B check_bidirectional.py
 python -B check_periodic_spectrum.py
+python -B check_prime_paths.py
 python -B check_marked_center.py
 ```
 
@@ -391,6 +395,8 @@ Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 [The opposite direction calculation](check_bidirectional.py) checks five supporting inequalities for the doubling map, the 348 boundary rectangles, two sieve parameter ranges, the local factors and the example with 16 different origins. It imports the trigonometric bounds from [the far phase check](check_far_phase.py) and the order sum from [the fixed corner check](check_fixed_corners.py). The final rational lower bound before rounding is 0.072108996.
 
 [The periodic spectrum calculation](check_periodic_spectrum.py) verifies the entropy slope on 8192 intervals, the two record bounds by 896 rational comparisons, the final constants and a finite four-prime example.
+
+[The prime path calculation](check_prime_paths.py) verifies the matrix in 1,211 final cells at depth at most 11. It computes a lower bound of 1.012411 for the sixth moment of the local orbit means, gives the margin 13906309/125000000 and tests all 70 path positions in a three-prime example. Run the opposite direction calculation for the input polygon and earlier constants.
 
 [The marked center calculation](check_marked_center.py) with [its C helper](center_slices.c) uses one enumeration process at a time. The negative-part sum across 578,994,098 sorted cells through order 16 is bounded by 0.211099679. With higher orders the bound is 0.211226857. The combined second moment cost is below 3.047879242. The finite bounds can take several minutes or longer to reproduce. The compiler must support signed 128-bit integers. These programs do not check the analytic estimates.
 
