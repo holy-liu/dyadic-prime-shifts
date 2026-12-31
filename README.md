@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 937 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 959 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,17 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Two or more steps inside a prescribed class
+
+The [aligned step estimate](ALIGNED_STEPS.md) gives a positive count of prime pairs at the sum of **any fixed number of independent signed differences from two onward**, with the two exponents of each step sampled in a common random residue class. In each unit class for the associated fixed modulus the normalized lower bound for two positive steps is $0.13911$ in the iterated limit. It is independent of the one-step count. A shorter proof gives $0.015$.
+
+In particular, for all sufficiently large fixed parameters and then all sufficiently large $X$, there are $\gg X(\log X)^2$ different pairs of primes with
+$$
+                 q-p=h_{ij}+h_{lm}=h_{im}+h_{lj},
+                 \qquad h_{ij}=2^j-2^i.
+$$
+This uses [two lengths of divisor sums](DIVISOR_PROJECTION.md) and an [order estimate in the prescribed residue classes](ORDER_SUMS.md). It leaves open whether an intermediate integer is prime often enough to give the one-step bound.
 
 ## Exponents in matching residue classes
 

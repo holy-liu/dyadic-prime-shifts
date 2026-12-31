@@ -55,6 +55,7 @@ lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tst
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 LongWalkChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 SaturatedChecks.lean
 lake env lean -j1 -M 1536 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 CoupledPhaseChecks.lean
+lake env lean -j1 -M 1536 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 AlignedStepChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -159,6 +160,8 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [CoupledPhaseChecks.lean](CoupledPhaseChecks.lean) proves 21 finite statements including the conditional projection, the two-step update, averaging the charges and the symmetric vertex coefficients. The integer tables, word limits and prime estimates are outside Lean.
 
+[AlignedStepChecks.lean](AlignedStepChecks.lean) proves 22 finite lemmas for the projection inequality, divisor capacities, repeated edges, a geometric multiplier, and bounds for every choice of two and three signs. The sieve estimates and spectral limits are written proofs.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
@@ -210,6 +213,7 @@ python -B check_origin_variance.py
 python -B check_long_walks.py
 python -B check_saturated.py
 python -B check_coupled_phases.py
+python -B check_aligned_steps.py
 python -B check_marked_center.py
 ```
 
@@ -434,6 +438,8 @@ Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 [The shared label calculation](check_saturated.py) verifies the extra support line and radius, two Bernstein bounds, the five rough layers and the margins. It checks the common-center charges on 1,024 sign and label choices on a cycle.
 
 [The coupled phase driver](check_coupled_phases.py) verifies four pressure directions, the two record matrices on 66 pairs of vertices and eight continuous cost bounds via [sync_entropy.c](sync_entropy.c). It needs NumPy and Clang or GCC with signed 128-bit integers. The maximum record coefficients are 1416847909/3906250000 and 86094797/195312500.
+
+[The aligned step checks](check_aligned_steps.py) cover both lengths of closed walks, 1,125 marked bins, the lower mass of long denominators, finite examples of orthogonality, the signed scalar bounds and the multiplicities for separated digits.
 
 [The marked center calculation](check_marked_center.py) with [its C helper](center_slices.c) uses one enumeration process at a time. The negative-part sum across 578,994,098 sorted cells through order 16 is bounded by 0.211099679. With higher orders the bound is 0.211226857. The combined second moment cost is below 3.047879242. The finite bounds can take several minutes or longer to reproduce. The compiler must support signed 128-bit integers. These programs do not check the analytic estimates.
 
