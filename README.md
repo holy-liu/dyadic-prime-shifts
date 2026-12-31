@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 845 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 882 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,21 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Many differences from one prime
+
+Let $D_\nu$ be independent differences $2^j-2^i$ with $i,j$ uniform in the low and high bands. For any $k_0(X)\to\infty$ and fixed $0<\delta<1/2$, all but $o(X/Y)$ primes $p\in I$ satisfy
+$$
+  \Pr\left(p+\sum_{\nu=1}^k\epsilon_\nu D_\nu\in I\cap\mathbb P\right)
+                   =\frac{2+o(1)}Y
+$$
+simultaneously for $k_0\le k\le X^{1/2-\delta}$ and all sign choices. The [general result](LONG_WALKS.md) allows coupled residue classes of the exponents. Its proof uses [decay after removing a periodic function](POSITIVE_SPECTRUM.md) and [a maximal estimate for long walks](MANY_STEPS.md).
+
+For $k\to\infty$ with $16^k=o(Y)$, almost every such prime has
+$$
+                (1+o(1))\frac{4(|A||B|)^{2k}}{Y^2(k!)^4}
+$$
+distinct pairs of prime partners, one on either side, obtained using $k$ positive differences on each side with separated exponents. We may require that among **all** $2^{4k}$ subset sites only these three are prime, with [small factors at every other site](WALK_TRIPLES.md). The identity for two ways of matching a rectangle extends to all matchings of the chosen exponents. Neither assertion gives the requested single difference.
 
 ## Variance of two counts at the same origin
 
