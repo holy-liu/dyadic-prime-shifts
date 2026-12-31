@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 754 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 812 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,16 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Testing a single difference on rectangles
+
+For fixed admissible congruences consider entries $n_{ij}=y-2^i-2^j$ and their four blocks according to the two bands. Write $\mathcal C_X(Q,c)$ for the sum of the four maximal positive rectangle discrepancies of the normalized entries of $Q$ from $c$, averaged over origins $y$. Let $Q_v$ indicate integers with no prime factor below $X^v$. We show in [the rectangle argument](ROUGH_RECTANGLES.md) that
+$$
+ \liminf_X\big(\mathcal C_X(Q_{1/5},2.807275)+K_{W,d}P\big)>0.078731
+$$
+with an explicit fixed coefficient $K_{W,d}$. Here the baseline exceeds the limiting mean. If $P\to0$, the same four fractional rectangles also give excesses above $0.001874$ for $Q_{5/26}$ at baseline $2.919575$ and above $0.01714$ for [a signed sum over divisors](RECTANGLE_WEIGHTS.md) at baseline $2.279977409$.
+
+The selection uses both centers of each prime and a [seven-point inequality](SEVEN_POINTS.md) for the area. With a small loss one can make the selection without reading the primality of the tested entry. The missing step is an upper estimate for the selected entries.
 
 ## Prescribing all three signs
 
