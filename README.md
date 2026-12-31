@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 728 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 754 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,17 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Prescribing all three signs
+
+Let $D=2^j-2^i$ and form three independent copies. For a random shift $V$ let $H(V)$ be $Y^2/(2X)$ times the sum over primes $p\in I$ of the smaller of the two probabilities that $p+V$ or $p-V$ belongs to $I\cap\mathbb P$. We obtain
+$$
+ \begin{aligned}
+ \liminf_X\big(H(D_1+D_2+D_3)+0.104P\big)&\ge0.01296385,\\
+ \liminf_X\big(H(D_1+D_2-D_3)-0.076P\big)&\ge0.180999012 .
+ \end{aligned}
+$$
+For $P\le0.12$ and sufficiently large $X$, at least a constant times $X/Y$ primes each have $\gg Y^5$ smaller and $\gg Y^5$ larger prime partners at sums of exactly three differences. The [second inequality](SIGNED_PATHS.md) gives partners of both signed orientations unconditionally, with no restriction on which partner is larger. See the [matrix calculation and exceptional frequencies](SIGNED_PATH_MATRICES.md).
 
 ## A prime with partners on both sides
 

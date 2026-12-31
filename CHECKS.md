@@ -1,6 +1,6 @@
 # Reproducing the checks
 
-Run the commands from the repository root. The window, far phase, marked center and opposite direction checks need NumPy. The other Python scripts use the standard library. Use Python 3.10 or newer with assertions enabled. The layer and marked center checks also need Clang or GCC with C11 and signed `__int128` support. Each compiles and runs a temporary executable locally.
+Run the commands from the repository root. The window, far phase, marked center, opposite direction and signed path checks need NumPy. The other Python scripts use the standard library. Use Python 3.10 or newer with assertions enabled. The layer and marked center checks also need Clang or GCC with C11 and signed `__int128` support. Each compiles and runs a temporary executable locally.
 
 ## 1. Lean
 
@@ -48,6 +48,7 @@ lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tst
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 BidirectionalChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 PeriodicCenterChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 PrimePathChecks.lean
+lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 SignedPathChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -140,6 +141,8 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [PrimePathChecks.lean](PrimePathChecks.lean) has twenty-five results on the minimum, imaginary parts, real and complex matrix tests, Bernstein coefficients and subdivision, the numerical margin and partner selection.
 
+[SignedPathChecks.lean](SignedPathChecks.lean) has twenty-six results covering the extra orientation, the sign diagonal, the two radial parameters, the endpoint bounds, the density exponents, the two numerical lower bounds and a switch of paired indices.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
@@ -185,6 +188,7 @@ python -B check_prime_grids.py
 python -B check_bidirectional.py
 python -B check_periodic_spectrum.py
 python -B check_prime_paths.py
+python -B check_signed_paths.py
 python -B check_marked_center.py
 ```
 
@@ -397,6 +401,8 @@ Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 [The periodic spectrum calculation](check_periodic_spectrum.py) verifies the entropy slope on 8192 intervals, the two record bounds by 896 rational comparisons, the final constants and a finite four-prime example.
 
 [The prime path calculation](check_prime_paths.py) verifies the matrix in 1,211 final cells at depth at most 11. It computes a lower bound of 1.012411 for the sixth moment of the local orbit means, gives the margin 13906309/125000000 and tests all 70 path positions in a three-prime example. Run the opposite direction calculation for the input polygon and earlier constants.
+
+[The signed path calculation](check_signed_paths.py) bounds the fourth moment of the local orbit means by 1.112476, verifies the two margins and checks 5,238 final cells for the mixed signs. The three-positive test gave 1,492,275 final cells at depth at most 26. It includes its own call to the pressure calculation.
 
 [The marked center calculation](check_marked_center.py) with [its C helper](center_slices.c) uses one enumeration process at a time. The negative-part sum across 578,994,098 sorted cells through order 16 is bounded by 0.211099679. With higher orders the bound is 0.211226857. The combined second moment cost is below 3.047879242. The finite bounds can take several minutes or longer to reproduce. The compiler must support signed 128-bit integers. These programs do not check the analytic estimates.
 
