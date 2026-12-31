@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 554 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 568 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -34,7 +34,11 @@ the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
 
 There is a counting obstruction to identifying the bases of the two earlier tables. Midpoints with no prime factor below $X^{1/8}$ contribute only $O(X/\log X)$ prime-pair incidences, even summed over the interior displacements. We therefore use an ordinary midpoint $n=dq$ with a prime column $q$ and allow composite rows $d$. The outputs $dq-h$ and $dq+h$ have the exact difference $2h$.
 
-The [mean-square estimate](MIDPOINT_SAMPLING.md) compares all four counts for prime and semiprime outputs before and after conditioning on a prime column. The [zero-translation argument](ZERO_TRANSLATION.md) shows that failure forces an average determinant at most $-0.04575321$ along the failing sequence. The signed lower bound that would exclude this is open.
+The [mean-square estimate](MIDPOINT_SAMPLING.md) compares all four counts for prime and semiprime outputs before and after conditioning on a prime column. The [zero-translation argument](ZERO_TRANSLATION.md) gives a determinant test. A [new marking interval](COMPOSITE_COLUMNS.md#1-a-larger-obstruction-under-failure) improves the one-sided constant to $0.228$. Failure forces the average determinant to have limsup at most $-0.051984$ along the failing sequence, even after a nonnegative correction.
+
+The [two divisor sums](COMPOSITE_COLUMNS.md#2-two-functions-with-the-same-composite-support-restriction) transfer the determinant to rows in which all four outputs have at least three prime factors. Pairs of fully marked triples cancel at either end. The lower bound for the [surviving signed sum](COMPOSITE_COLUMNS.md#5-what-cancels-and-what-remains) is open.
+
+A [logarithmic mark](LOG_MARK.md) gives a different test. In the second coordinate we can delete **all** products of three primes. At least one output on each side of each contributing pair of rows must have four or more prime factors. This changes the semiprime weights. The two thresholds are on different scales. See the [finite Lean checks](CompositeChecks.lean) and [rational bounds](check_composite.py).
 
 The [common-cell construction](SAME_CELL_TABLES.md) keeps a prime column and one prime output together across a growing table. The other output may still be a product of two large primes. The [ten finite Lean lemmas](MidpointChecks.lean) and [exact checks](check_midpoint.py) verify parts of these working arguments.
 
