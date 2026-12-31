@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 651 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 675 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,20 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Opposite directions and four origins
+
+Let $U_X$ count prime pairs at the **sum of two independent cross differences** with the same normalization as $P=P_X$. The [two-direction estimate](TWO_DIRECTIONS.md) gives
+$$
+                       \liminf_X(U_X+0.386P_X)>0.0721.
+$$
+It uses an [inequality for every frequency](DOUBLING_POLYGON.md) and [two upper sieve bounds](PAIR_DISTRIBUTION.md).
+
+At any sufficiently large scale with $P_X\le0.18$ there are $\gg X(\log X)^2$ distinct pairs of primes with four common origins. If $q-p=h_{ij}+h_{kl}=h_{il}+h_{kj}$ and $y_{uv}=p+h_{uv}$, then $y_{ij}+y_{kl}=y_{il}+y_{kj}=p+q$. The [simultaneous selection](FOUR_ORIGINS.md) gives $\gg(\log X)^2$ configurations through **every** retained origin and $\gg(\log X)^3$ partners for each retained prime in its role.
+
+There are also [tables with both directions at the same product](COMMON_MULTIPLIER.md). For example, the same positive and negative shifts give primes at $ma$ for every choice from a growing list of primes $a$ and a common set of at least $X^{1-\epsilon}$ integers $m$. The matched lists can have length of order $\sqrt{Y/\log Y}$. The positive and negative displacements are different. The estimate leaves open whether one can use the same displacement or put a prime at the origin.
+
+See [the finite Lean checks](BidirectionalChecks.lean), [integer verification](check_bidirectional.py) and [a table of four products](COMMON_MULTIPLIER.md#4-a-small-example). The analytic arguments are working drafts.
 
 ## Many prime rows and columns at one origin
 

@@ -1,6 +1,6 @@
 # Reproducing the checks
 
-Run the commands from the repository root. The window and far phase checks need NumPy. The other Python scripts use the standard library. Use Python 3.10 or newer with assertions enabled. The layer check also needs Clang or GCC with C11 and signed `__int128` support. It compiles and runs a temporary executable locally.
+Run the commands from the repository root. The window, far phase and opposite direction checks need NumPy. The other Python scripts use the standard library. Use Python 3.10 or newer with assertions enabled. The layer check also needs Clang or GCC with C11 and signed `__int128` support. It compiles and runs a temporary executable locally.
 
 ## 1. Lean
 
@@ -45,6 +45,7 @@ lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tst
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 CornerChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 FixedCornerChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 PrimeGridChecks.lean
+lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 BidirectionalChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -131,6 +132,8 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [PrimeGridChecks.lean](PrimeGridChecks.lean) checks twenty-one finite implications, including the loss from the extra factor in switching, the two center identities, the square estimate, and the scalar packing bounds.
 
+[BidirectionalChecks.lean](BidirectionalChecks.lean) contains twenty-four finite results, including the small-radius case of the polygon argument, reduction to its boundary, the prime comparison, and the identities at four origins.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
@@ -173,6 +176,7 @@ python -B check_joint_channels.py
 python -B check_corners.py
 python -B check_fixed_corners.py
 python -B check_prime_grids.py
+python -B check_bidirectional.py
 ```
 
 Expected output includes
@@ -378,6 +382,8 @@ Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 [The fixed-modulus calculation](check_fixed_corners.py) checks all four rows of the [table](FIXED_CORNERS.md#1-results). It uses exact rational comparisons and integer upper rounding for the order sums. Its last column bounds only the local factors.
 
 [The grid calculation](check_prime_grids.py) reuses the outward logarithms and integral sums from [the rectangle calculation](check_rectangles.py). It verifies a sieve margin greater than 0.179, tests the classification of orders at five choices of the parameter, counts finite blocks, and verifies both [sample product tables](GRID_TABLES.md#4-two-finite-examples).
+
+[The opposite direction calculation](check_bidirectional.py) checks five supporting inequalities for the doubling map, the 348 boundary rectangles, two sieve parameter ranges, the local factors and the example with 16 different origins. It imports the trigonometric bounds from [the far phase check](check_far_phase.py) and the order sum from [the fixed corner check](check_fixed_corners.py). The final rational lower bound before rounding is 0.072108996.
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 
