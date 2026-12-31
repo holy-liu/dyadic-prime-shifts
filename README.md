@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 610 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 630 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -42,6 +42,8 @@ even when all four indices are pairwise at distance at least two. These are [thr
 Counting from the shared prime gives an additional constraint. If the split fails, the normalized lower bound rises from one to four. The same lower bound of four then holds after [subtracting two counts from the opposite origins](THREE_CORNERS.md#4-one-signed-comparison-for-both-orientations). We have no matching upper bound for actual primes.
 
 The [tree argument](PRIME_TREES.md) gives $\gg_T X(\log X)^{s-1}$ prime embeddings of any fixed tree with $s$ edges, with a band prescribed on each edge. Each individual edge stays within its band. See the [sixteen finite Lean results](CornerChecks.lean) and the [enumeration](check_corners.py).
+
+The [fixed-modulus test](FIXED_CORNERS.md) gives $\liminf_X(T_{X,7}+244.744668 P_X)>1.970942$ at modulus 210. The corresponding average of the local factors has upper limit below $1.262329$. We do not know this upper bound for real prime triples. The [equality analysis](CORNER_STABILITY.md) also shows that, under failure, approaching the factor of four in the iterated limit is equivalent to a vanishing mean-square deviation of the normalized total center degree from its mean. See the [finite inequalities](FixedCornerChecks.lean) and [rational calculations](check_fixed_corners.py).
 
 ## One arithmetic midpoint and two outputs
 

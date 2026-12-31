@@ -43,6 +43,7 @@ lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tst
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 EvenDeterminantChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 JointChannelChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 CornerChecks.lean
+lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 FixedCornerChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -125,6 +126,8 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [CornerChecks.lean](CornerChecks.lean) verifies sixteen finite results. These include the two origins of a rectangle, the residue identities, the degree cancellation, the finite weighted inequality for a shared root, and the factor of four under a support constraint. The [asymptotic count](THREE_CORNERS.md) and [extension to arbitrary trees](PRIME_TREES.md) are written arguments.
 
+[FixedCornerChecks.lean](FixedCornerChecks.lean) checks twenty more finite results, including the three integer degree inequalities, the price of an overlap, and scalar steps in the [equality argument](CORNER_STABILITY.md).
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
@@ -165,6 +168,7 @@ python -B check_composite.py
 python -B check_even_determinant.py
 python -B check_joint_channels.py
 python -B check_corners.py
+python -B check_fixed_corners.py
 ```
 
 Expected output includes
@@ -366,6 +370,8 @@ Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 [The two-direction script](check_joint_channels.py) imports the earlier interval routines. It uses integer and rational arithmetic for the [marked square](MARKED_SQUARE.md), three limiting profiles, and 18564 sorted sextuples. It verifies bounds on the numerical coefficients. The prime distribution estimates and the limiting-table argument are outside these finite checks.
 
 [The corner script](check_corners.py) checks 5460 separated signed digit strings and 5832 finite instances of the weighted inequality. At $X=65536$ and $W=6$ it enumerates 5709 prime roots, 1999 spaced triples, and 773 triples for which the two origins and the remaining corner are composite. It recomputes the count from all eligible integers, checks stationarity, and checks both subtracted counts. The finite identities allow any positive scale and the script takes $12/11$. This experiment tests the identities only.
+
+[The fixed-modulus calculation](check_fixed_corners.py) checks all four rows of the [table](FIXED_CORNERS.md#1-results). It uses exact rational comparisons and integer upper rounding for the order sums. Its last column bounds only the local factors.
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 
