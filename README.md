@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 882 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 916 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,17 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Many differences tested with the same labels
+
+For $0\le f\le H$, where $H$ indicates the odd integers in $I$, let $F=(Y/2)\mathbf1_{I\cap\mathbb P}$, let $T$ average over a signed cross difference with a fair sign, and set $\alpha=\langle f,H\rangle$ using the sum normalized by $2/X$. We obtain the [joint bound](SATURATED_STARTS.md)
+$$
+ (\alpha-\langle f,TF\rangle)^2
+          \le 3.45\big(\|f\|^2-3\alpha^2+2\langle f,Tf\rangle\big)+o(1).
+$$
+In particular, a set with vanishing edge densities to itself and to the primes has relative upper density at most $69/227<0.304$ among the odd integers.
+
+If $P\to0$ along a sequence, [one pair of label functions](SHARED_LABELS.md) accepts almost every prime start on almost every ten by ten grid of differences, while the proportion of ordinary odd starts accepted on average is at most $0.307006+o(1)$. The proof gives a necessary excess on the same grids for integers with no prime factor below $X^{5/29}$, including a test giving the two parities of the number of prime factors equal total weight. A matching upper estimate remains open.
 
 ## Many differences from one prime
 

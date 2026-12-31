@@ -1,6 +1,6 @@
 # Reproducing the checks
 
-Run the commands from the repository root. The window, far phase, marked center, opposite direction, signed path and rough rectangle checks need NumPy. The other Python scripts use the standard library. Use Python 3.10 or newer with assertions enabled. The layer and marked center checks also need Clang or GCC with C11 and signed `__int128` support. Each compiles and runs a temporary executable locally.
+Run the commands from the repository root. The window, far phase, marked center, opposite direction, signed path, rough rectangle and shared label checks need NumPy. The other Python scripts use the standard library. Use Python 3.10 or newer with assertions enabled. The layer and marked center checks also need Clang or GCC with C11 and signed `__int128` support. Each compiles and runs a temporary executable locally.
 
 ## 1. Lean
 
@@ -53,6 +53,7 @@ lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tst
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 RoughRectangleChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 OriginVarianceChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 LongWalkChecks.lean
+lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 SaturatedChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -153,6 +154,8 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [LongWalkChecks.lean](LongWalkChecks.lean) has 37 results. They include a finite maximal bound with the length chosen separately at each point, interpolation from the second and eighth moments, weighted transfer, density margins, and the sieve square diagonal. The spectral, prime distribution and asymptotic estimates are written arguments.
 
+[SaturatedChecks.lean](SaturatedChecks.lean) checks 34 finite results on the radius, the cubic estimate, the energy comparison, the two charges at a shared center, the loss from using both signs and the final thresholds. The prime spectrum estimates and limits are separate.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
@@ -202,6 +205,7 @@ python -B check_signed_paths.py
 python -B check_rough_rectangles.py
 python -B check_origin_variance.py
 python -B check_long_walks.py
+python -B check_saturated.py
 python -B check_marked_center.py
 ```
 
@@ -422,6 +426,8 @@ Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 [The variance check](check_origin_variance.py) tests the rational bounds, the Ramanujan square on 1,155 residues, the covariance on a small sample and two ways of summing pairs of disjoint exponent sets. The scripts for [the periodic lower bound](check_cells.py) and [the negative cutoff](check_far_phase.py) supply the earlier numerical inputs.
 
 [The long walk script](check_long_walks.py) checks 102 frequency bands, 4,072 periodic samples, 12 sieve squares and 2,304 ordered compositions of signed matching laws. At the [sample of three primes](WALK_TRIPLES.md#4-a-finite-illustration) it enumerates all 70 balanced sites and all 576 ordered matchings.
+
+[The shared label calculation](check_saturated.py) verifies the extra support line and radius, two Bernstein bounds, the five rough layers and the margins. It checks the common-center charges on 1,024 sign and label choices on a cycle.
 
 [The marked center calculation](check_marked_center.py) with [its C helper](center_slices.c) uses one enumeration process at a time. The negative-part sum across 578,994,098 sorted cells through order 16 is bounded by 0.211099679. With higher orders the bound is 0.211226857. The combined second moment cost is below 3.047879242. The finite bounds can take several minutes or longer to reproduce. The compiler must support signed 128-bit integers. These programs do not check the analytic estimates.
 
