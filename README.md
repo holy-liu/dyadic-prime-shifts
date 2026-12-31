@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 594 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 610 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,19 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Three prime corners and a shared vertex
+
+There are $\gg X\log X$ distinct ordered triples of primes $n,p,q\in I$ with
+$$
+ p=n+2^i-2^k,\qquad q=n+2^j-2^l,
+ \qquad i,k\in A,\quad j,l\in B ,
+$$
+even when all four indices are pairwise at distance at least two. These are [three corners of one rectangle](THREE_CORNERS.md). Both origins $n-h_{il},n+h_{kj}$ and the fourth corner $p+q-n$ can be required to be composite, where $h_{ij}=2^j-2^i$.
+
+Counting from the shared prime gives an additional constraint. If the split fails, the normalized lower bound rises from one to four. The same lower bound of four then holds after [subtracting two counts from the opposite origins](THREE_CORNERS.md#4-one-signed-comparison-for-both-orientations). We have no matching upper bound for actual primes.
+
+The [tree argument](PRIME_TREES.md) gives $\gg_T X(\log X)^{s-1}$ prime embeddings of any fixed tree with $s$ edges, with a band prescribed on each edge. Each individual edge stays within its band. See the [sixteen finite Lean results](CornerChecks.lean) and the [enumeration](check_corners.py).
 
 ## One arithmetic midpoint and two outputs
 
