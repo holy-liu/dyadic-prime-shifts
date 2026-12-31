@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 675 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 703 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,19 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Opposite exponent gaps in any fixed progression
+
+Suppose the fixed split fails along a sequence. Fix a reduced residue $r\bmod N$ and write $o$ for the order of 2 modulo the odd part of $N$. For any fixed $a,D$ divisible by $o$, we obtain $\gg_{N,D}X(\log X)^2$ distinct prime pairs $p<q$ along that sequence with
+$$
+ q-p=h_{ij}+h_{kl}=h_{il}+h_{kj},\qquad
+ j-i\equiv a,\quad l-k\equiv-a\pmod D ,
+$$
+where $h_{ij}=2^j-2^i$ uses one low and one high index. Both primes and both origins $p+h_{ij},p+h_{kl}$ lie in the chosen progression. The [local alternative](PERIODIC_CENTERS.md) gives a joint inequality with a positive margin of $78391/16000000$ in its own normalization. It does not give a prime at either origin.
+
+For [each fixed period](PERIODIC_SPECTRUM.md) we bound the prime spectrum where the average squared length of the two vectors of phase means reaches $0.638$ and their squared distance reaches $1.4$. A [marked divisor calculation](MARKED_CENTER.md) bounds the prime center second moment below $3.048$ under the stated modulus and density conditions. Its proof uses [two completions](DYADIC_COMPLETION.md) and [averaging over a band](CENTER_SIEVE.md).
+
+The [new Lean file](PeriodicCenterChecks.lean) proves the joint inequality for a Hermitian operator on a complex inner product space and selected finite steps. The analytic estimates remain written arguments. See [the checks](CHECKS.md) for the two numerical calculations.
 
 ## Opposite directions and four origins
 
