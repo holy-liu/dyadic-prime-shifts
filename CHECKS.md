@@ -51,6 +51,7 @@ lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tst
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 SignedPathChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 SevenPointChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 RoughRectangleChecks.lean
+lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 OriginVarianceChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -147,6 +148,8 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [SevenPointChecks.lean](SevenPointChecks.lean) has twenty-nine results on the two certificates for directed edges, including a bound for any finite sample with explicit errors. It imports only Init. [RoughRectangleChecks.lean](RoughRectangleChecks.lean) has twenty-nine results on the selection, loss and discrepancy inequalities, including the binary uniqueness used to keep the measured entry out of the prediction rule. The arithmetic limits are proved in the notes.
 
+[OriginVarianceChecks.lean](OriginVarianceChecks.lean) has thirty-three results, including a finite weighted variance comparison, the interval multiplier, the linear lower bound with errors, both pairs of margins and the local square identities.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
@@ -194,6 +197,7 @@ python -B check_periodic_spectrum.py
 python -B check_prime_paths.py
 python -B check_signed_paths.py
 python -B check_rough_rectangles.py
+python -B check_origin_variance.py
 python -B check_marked_center.py
 ```
 
@@ -410,6 +414,8 @@ Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 [The signed path calculation](check_signed_paths.py) bounds the fourth moment of the local orbit means by 1.112476, verifies the two margins and checks 5,238 final cells for the mixed signs. The three-positive test gave 1,492,275 final cells at depth at most 26. It includes its own call to the pressure calculation.
 
 [The rectangle calculation](check_rough_rectangles.py) reads the integer tables from the Lean source and checks the two inequalities independently. It checks the example modulo 15 and a small experiment on held-out entries. It also encloses the rough densities and the full mean of the signed divisor sum. The negative part uses the bound from [the marked center check](check_marked_center.py).
+
+[The variance check](check_origin_variance.py) tests the rational bounds, the Ramanujan square on 1,155 residues, the covariance on a small sample and two ways of summing pairs of disjoint exponent sets. The scripts for [the periodic lower bound](check_cells.py) and [the negative cutoff](check_far_phase.py) supply the earlier numerical inputs.
 
 [The marked center calculation](check_marked_center.py) with [its C helper](center_slices.c) uses one enumeration process at a time. The negative-part sum across 578,994,098 sorted cells through order 16 is bounded by 0.211099679. With higher orders the bound is 0.211226857. The combined second moment cost is below 3.047879242. The finite bounds can take several minutes or longer to reproduce. The compiler must support signed 128-bit integers. These programs do not check the analytic estimates.
 

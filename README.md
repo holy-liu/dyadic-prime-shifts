@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 812 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 845 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,17 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Variance of two counts at the same origin
+
+Let $F$ be $Y/2$ times the indicator of primes in $I$ and let $T$ average over the two signs of a cross difference. Form $U=TF-2.822T^2F$ and remove its mean separately in each class of a sufficiently large fixed odd primorial. Write $V_1$ for the resulting variance at a uniform odd origin. Using the same procedure with [two sieve weights](VARIANCE_WEIGHTS.md), we get
+$$
+ \begin{aligned}
+  \liminf_X(V_{Q_S}-1.20V_1+1.700922P)&>0.0047587,\\
+  \liminf_{v\downarrow0}\liminf_X(V_{Q_v}-1.48V_1+2.097803P)&>0.0079602.
+ \end{aligned}
+$$
+Thus failure of the fixed split forces excess variance under both weights. In the [proof](ORIGIN_VARIANCE.md) the same inequalities also hold at every fixed modulus with a common comparison using Ramanujan sums. The [expansion in prime pairs](VARIANCE_PAIRS.md) permits all four, six or eight exponents in each product to be separated. We lack an upper bound that would contradict either inequality.
 
 ## Testing a single difference on rectangles
 
