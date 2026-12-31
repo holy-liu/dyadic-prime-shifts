@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 536 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 544 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,12 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Two product tables with the same displacements
+
+The [two-table argument](SYNCHRONIZED_TABLES.md) brings the positive and negative displacements together. If the midpoint fails, two growing tables of semiprimes $n$ and $n'$ must share a list of differences $h_s=2^{j_s}-2^{i_s}$ with both $n-h_s$ and $n'+h_s$ prime throughout. Every cross sum $n+n'$ then has a growing number of prescribed Goldbach representations. The prime difference still contains the unknown translation $n'-n$.
+
+The [two-column sieve](TWO_COLUMN_SIEVE.md) also gives a comparison without assuming failure. Even the stronger requirement of common prime rows is feasible when the shifted outputs may be primes or products of two distinct primes each at least $X^{1/8}$. This leaves the exact primality and the missing hits at the centers to explain. The [eight finite Lean lemmas](SynchronizedChecks.lean) and [rational calculations](check_synchronized.py) cover parts of this working draft.
 
 ## What if the entire mixed count comes from semiprimes?
 
