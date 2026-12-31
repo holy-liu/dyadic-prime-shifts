@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 959 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 982 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,17 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Many rectangles sharing a prime and two sifted middles
+
+There are $\gg X/\log X$ primes $p$ in the interval for which one can choose $\gg\log X$ larger primes $q$ with
+$$
+                q-p=h_{ij}+h_{lm}=h_{im}+h_{lj},
+                \qquad h_{ij}=2^j-2^i,
+$$
+using pairwise separated exponents **across the whole selection at that prime**. In [the simultaneous count](TWO_MIDDLES.md) the four intermediate integers are composite, with $p+h_{ij}$ and $p+h_{lm}$ both free of prime factors below growing cutoffs. The proof uses [degree normalization in two matrix estimates](DEGREE_TRACE.md) and a [transfer with genuine primes at both ends](SIEVE_TRANSFER.md).
+
+There is also a [one-step estimate for sets of rough starts](ROUGH_STARTS.md). For a sufficiently large fixed $K$, among integers with no prime factor below $X^{\log\log\log X/(K\log\log X)}$, a subset of relative size at least $0.29$ must have many cross differences internally or with the primes. The primes alone have vanishing relative size on this scale.
 
 ## Two or more steps inside a prescribed class
 

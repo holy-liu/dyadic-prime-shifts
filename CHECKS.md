@@ -56,6 +56,7 @@ lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tst
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 SaturatedChecks.lean
 lake env lean -j1 -M 1536 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 CoupledPhaseChecks.lean
 lake env lean -j1 -M 1536 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 AlignedStepChecks.lean
+lake env lean -j1 -M 1536 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 DegreeTraceChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -162,6 +163,8 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [AlignedStepChecks.lean](AlignedStepChecks.lean) proves 22 finite lemmas for the projection inequality, divisor capacities, repeated edges, a geometric multiplier, and bounds for every choice of two and three signs. The sieve estimates and spectral limits are written proofs.
 
+[DegreeTraceChecks.lean](DegreeTraceChecks.lean) covers 23 finite statements about the degree factors, repeated positions, costs of the prime weights, completion of the square and the density limit. The asymptotic trace and transfer statements are separate.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
@@ -214,6 +217,7 @@ python -B check_long_walks.py
 python -B check_saturated.py
 python -B check_coupled_phases.py
 python -B check_aligned_steps.py
+python -B check_degree_trace.py
 python -B check_marked_center.py
 ```
 
@@ -440,6 +444,8 @@ Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 [The coupled phase driver](check_coupled_phases.py) verifies four pressure directions, the two record matrices on 66 pairs of vertices and eight continuous cost bounds via [sync_entropy.c](sync_entropy.c). It needs NumPy and Clang or GCC with signed 128-bit integers. The maximum record coefficients are 1416847909/3906250000 and 86094797/195312500.
 
 [The aligned step checks](check_aligned_steps.py) cover both lengths of closed walks, 1,125 marked bins, the lower mass of long denominators, finite examples of orthogonality, the signed scalar bounds and the multiplicities for separated digits.
+
+[The degree and rectangle checks](check_degree_trace.py) test the graph bound on 5,712 small instances, all walk shapes up to length ten, the 49 patterns of shared exponents between two rectangles, the local powers and the gap at relative size 0.29.
 
 [The marked center calculation](check_marked_center.py) with [its C helper](center_slices.c) uses one enumeration process at a time. The negative-part sum across 578,994,098 sorted cells through order 16 is bounded by 0.211099679. With higher orders the bound is 0.211226857. The combined second moment cost is below 3.047879242. The finite bounds can take several minutes or longer to reproduce. The compiler must support signed 128-bit integers. These programs do not check the analytic estimates.
 
