@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 544 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 554 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,14 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## One arithmetic midpoint and two outputs
+
+There is a counting obstruction to identifying the bases of the two earlier tables. Midpoints with no prime factor below $X^{1/8}$ contribute only $O(X/\log X)$ prime-pair incidences, even summed over the interior displacements. We therefore use an ordinary midpoint $n=dq$ with a prime column $q$ and allow composite rows $d$. The outputs $dq-h$ and $dq+h$ have the exact difference $2h$.
+
+The [mean-square estimate](MIDPOINT_SAMPLING.md) compares all four counts for prime and semiprime outputs before and after conditioning on a prime column. The [zero-translation argument](ZERO_TRANSLATION.md) shows that failure forces an average determinant at most $-0.04575321$ along the failing sequence. The signed lower bound that would exclude this is open.
+
+The [common-cell construction](SAME_CELL_TABLES.md) keeps a prime column and one prime output together across a growing table. The other output may still be a product of two large primes. The [ten finite Lean lemmas](MidpointChecks.lean) and [exact checks](check_midpoint.py) verify parts of these working arguments.
 
 ## Two product tables with the same displacements
 

@@ -38,6 +38,7 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=3276
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 SignCostChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 RectangleChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 SynchronizedChecks.lean
+lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 MidpointChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -110,6 +111,8 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [SynchronizedChecks.lean](SynchronizedChecks.lean) checks eight finite steps for [the two tables](SYNCHRONIZED_TABLES.md). They cover the cost of deletions on trimmed lists, counting list products, the low-degree cost, projections, type selection, the reflected sum and difference, doubling a gap and excluding interchanged summands on separated intervals.
 
+[MidpointChecks.lean](MidpointChecks.lean) checks ten finite steps in the [ordinary midpoint calculation](ZERO_TRANSLATION.md). These include the incompatibility of the old classes on the diagonal, the change of center, the local factor, centering and correction terms, the dual cancellation, the row determinant identity and its threshold.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
@@ -145,6 +148,7 @@ python -B check_sign_cost.py
 python -B check_marked.py
 python -B check_rectangles.py
 python -B check_synchronized.py
+python -B check_midpoint.py
 ```
 
 Expected output includes
@@ -336,6 +340,8 @@ Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 [The factor rectangle script](check_rectangles.py) checks two sets of sieve parameters with integer upper sums and outward bounds on logarithms. In millionths, the untrimmed and retained lower bounds are 213947 and 13926 for the first row, 7792 and 2792 for the second. It also runs small finite consistency tests. These calculations do not verify the analytic inputs in [the shifted sieve](MARKED_SIEVE.md) or [the parity construction](MARKED_PARITY.md).
 
 [The two-column script](check_synchronized.py) reuses the rectangle script's integer logarithm bounds and upper sums. It reports lower bounds of 171073, 76421 and 988 millionths for [the three sieve calculations](TWO_COLUMN_SIEVE.md) and checks 729 small incidence examples. The checks do not verify the distribution inputs, the asymptotic uniformity, or the conclusion of the midpoint problem.
+
+[The ordinary midpoint script](check_midpoint.py) checks the sieve margins 213947 and 46946 in millionths, the local prime factors, three small complete-period Gram matrices and 1024 examples of the row determinant identity. It imports the rational arithmetic from the rectangle script. Neither the script nor the finite Lean checks verify the asymptotic steps of [the sampling estimate](MIDPOINT_SAMPLING.md) or [the construction](SAME_CELL_TABLES.md).
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 
