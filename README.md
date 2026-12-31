@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 916 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 937 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,14 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Exponents in matching residue classes
+
+Take a fixed period $b$, choose a class modulo $b$ uniformly and sample one exponent in each band independently within that class. Write $z=\mathbb E e((2^j-2^i)\xi)=u+iv$. In the [squared Fourier measure of the primes](COUPLED_PHASES.md) the union
+$$
+             \{u\le-0.3672\}\ \cup\ \{|v|-0.08u\ge0.442\}
+$$
+has mass $O_b((\log X)^{-0.14})$. This holds also within any fixed unit class modulo $2(2^b-1)$. The proof uses [conditional bit entropy with two different costs](TWO_RECORDS.md) and two records of each rational approximation. It is the imaginary part that distinguishes the two-step counts at $D_1+D_2$ and $D_1-D_2$.
 
 ## Many differences tested with the same labels
 
