@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 982 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 1,004 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,12 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## Prime paths with a fixed cap on prime factors at intermediate positions
+
+Take any fixed number $k\ge3$ of signed steps of the form $\pm(2^j-2^i)$, one exponent in each band, and choose any $m\le k-2$ interior positions. There are $\gg X(\log X)^{2k-2-m}$ **different prime pairs** joined by such paths with a composite integer at every chosen position and all its prime factors at least $X^{1/V}$ for a sufficiently large constant $V$. One can mark all but one interior position, including consecutive positions.
+
+[The comparison for arbitrary prime subsets](ISOLATED_MARKS.md) uses [a fourfold sum with unequal walk lengths](ASYMMETRIC_TRANSFER.md). It also gives $\gg X/\log X$ prime starts with $\gg\log X$ paths each using disjoint exponent sets. The proof gives no small value of $V$. With two steps the same argument loses a logarithm.
 
 ## Many rectangles sharing a prime and two sifted middles
 
