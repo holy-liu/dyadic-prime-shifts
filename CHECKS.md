@@ -41,6 +41,7 @@ lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tst
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 MidpointChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 CompositeChecks.lean
 lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 EvenDeterminantChecks.lean
+lake env lean -j1 -M 3072 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=32768 JointChannelChecks.lean
 ```
 
 The initial dependency checkout and cache download require network access. The local check for this release used an existing build of that pinned Mathlib revision with the same compiler and flags. A fresh download has not been tested.
@@ -119,6 +120,8 @@ The Lean statements take their hypotheses as arguments. For example, `hh_total` 
 
 [EvenDeterminantChecks.lean](EvenDeterminantChecks.lean) checks eleven finite steps in the [even determinant calculation](EVEN_DETERMINANT.md), including the complementary pair formula, the change of coordinates, the defect and chord inequalities, and the failure threshold.
 
+[JointChannelChecks.lean](JointChannelChecks.lean) checks fifteen finite steps for the [two directions](JOINT_CHANNELS.md) and [parity example](JOINT_PARITY.md). They include the two differences of a positive part, complementation, the two-profile inequality, the residual window, the joint product bound and the arithmetic of the parity perturbation.
+
 ## 2. Independent clipping and shifted examples
 
 ```sh
@@ -157,6 +160,7 @@ python -B check_synchronized.py
 python -B check_midpoint.py
 python -B check_composite.py
 python -B check_even_determinant.py
+python -B check_joint_channels.py
 ```
 
 Expected output includes
@@ -354,6 +358,8 @@ Marked U2 U4 U6 U8 > 13.38338723 482.84387847 15835.49578537 386300.20003622
 [The composite column script](check_composite.py) imports the same rational arithmetic. It bounds the four-factor cost above by 2179 millionths and the one-sided coefficient below by 228099 millionths. It checks 18816 divisor examples, including repeated factors, and 1296 two-row determinants. The [analytic comparison](COMPOSITE_COLUMNS.md) and the proposed signed lower bound are outside these checks.
 
 [The even determinant script](check_even_determinant.py) verifies the outward bounds for [both parameter choices](EVEN_SIEVE.md#6-reproducible-bounds) using integers and fractions. It checks 17550 four-block profiles and 1296 matrix identities. It imports the rectangle arithmetic. Neither this script nor the finite Lean checks establish the sieve distribution estimates or the sought determinant lower bound.
+
+[The two-direction script](check_joint_channels.py) imports the earlier interval routines. It uses integer and rational arithmetic for the [marked square](MARKED_SQUARE.md), three limiting profiles, and 18564 sorted sextuples. It verifies bounds on the numerical coefficients. The prime distribution estimates and the limiting-table argument are outside these finite checks.
 
 [The collection script](check_occupancy.py) compares a draw-by-draw recursion on subsets with inclusion-exclusion and with the two short profiles, using rational probabilities. It also integrates the profile polynomials exactly and compares the conditional probabilities used in the sieve argument with enumeration modulo 1155. These checks supply no asymptotic error bound.
 

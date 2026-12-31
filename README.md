@@ -4,7 +4,7 @@
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 579 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 594 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -40,7 +40,9 @@ The [two divisor sums](COMPOSITE_COLUMNS.md#2-two-functions-with-the-same-compos
 
 A [logarithmic mark](LOG_MARK.md) gives a different test. In the second coordinate we can delete **all** products of three primes. At least one output on each side of each contributing pair of rows must have four or more prime factors. This changes the semiprime weights. The two thresholds are on different scales. See the [finite Lean checks](CompositeChecks.lean) and [rational bounds](check_composite.py).
 
-The [complementary pair calculation](EVEN_DETERMINANT.md) expresses this logarithmic determinant using even numbers of distinct prime factors. The four-block contribution has a nonnegative bilinear formula. The [sieve bounds](EVEN_SIEVE.md) place the signed self-correlation from four blocks onward between $-4.035$ and $4.680$ up to vanishing errors. The one-sided coefficient increases from $0.456$ to $0.697$, so a strict double liminf above $-0.485809$ would suffice. Our lower estimate for that determinant is only $-327.211$. The two directional correlations are the remaining obstacle in this argument.
+The [complementary pair calculation](EVEN_DETERMINANT.md) expresses this logarithmic determinant using even numbers of distinct prime factors. The four-block contribution has a nonnegative bilinear formula. The [sieve bounds](EVEN_SIEVE.md) place the signed self-correlation from four blocks onward between $-4.035$ and $4.680$ up to vanishing errors.
+
+The [two-direction estimate](JOINT_CHANNELS.md) separates the signs of the sixth layer. A [marked square and a penalty for single marks](MARKED_SQUARE.md) give a lower estimate of $-199.709$ for the logarithmic determinant and a sufficient threshold of $-0.52041796$. The gap remains large. A [parity model](JOINT_PARITY.md) satisfies these normalized constraints in both directions and violates the threshold. This is a limitation of the estimates, with no counterexample for actual primes.
 
 The [common-cell construction](SAME_CELL_TABLES.md) keeps a prime column and one prime output together across a growing table. The other output may still be a product of two large primes. The [ten finite Lean lemmas](MidpointChecks.lean) and [exact checks](check_midpoint.py) verify parts of these working arguments.
 
