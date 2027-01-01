@@ -1,10 +1,10 @@
 # Prime pairs at differences of powers of two
 
-**English research note · 31 December 2026 · holy-liu**
+**English research note · 1 January 2027 · holy-liu**
 
 Can the same integer have a representation as a prime plus a small power of two and another as a prime plus a larger power of two, often enough to give a linear count? We study a particular split of the exponents. The result sought is a lower bound for a **weighted count of representations**. The fixed split remains open in this work.
 
-This repository studies the fixed split by Fourier analysis and sieve methods. It includes 1,004 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
+This repository studies the fixed split by Fourier analysis and sieve methods. It includes 1,031 finite Lean lemmas and numerical checks. This is an AI-assisted working note, with no claim of peer review or priority.
 
 ## The question
 
@@ -29,6 +29,12 @@ P=\frac{Y^2}{2X}\mathbb E_{i\in A,\ j\in B}
 $$
 
 the count divided by $X$ is $2K(L-K)P/Y^2+o(1)$. We seek $\liminf P>0$.
+
+## The same prime starts for all lengths from five onward
+
+Under [aligned sampling](ALIGNED_STEPS.md), for each fixed $0<\delta<1/2$ and sufficiently large fixed period parameter $J$, more than 1.5 percent of the primes in each prescribed unit class in $I$ satisfy a [common lower bound](COMMON_LENGTHS.md) for every length $5\le k\le X^{1/2-\delta}$ and every sign pattern, once $X$ is large enough. From any of these starts, the chance of a prime endpoint in $I$ is at least $0.01(W/\varphi(W))/\log X$.
+
+The [joint covariance estimate](PRIME_WALK_NORM.md) gives a single quadratic bound for 51 short walks and a summable estimate for the longer walks. The [integer certificate](check_walk_norm.py) checks the finite inequalities. The argument leaves the one-step question open.
 
 ## Prime paths with a fixed cap on prime factors at intermediate positions
 
